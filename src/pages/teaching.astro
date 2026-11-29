@@ -1,0 +1,155 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PageBanner from "../components/PageBanner.astro";
+import { coaching } from "../content/legacy";
+
+const timeline = [
+  { years: "2011–22", school: "Paradise Valley Community College", role: "Adjunct Professor", courses: ["Acting for TV and Film", "Advanced Acting for TV and Film", "Acting for Industrial Films", "Introduction to Theatre"] },
+  { years: "2015", school: "Scottsdale Community College", role: "Assistant Professor", courses: ["Acting I", "Acting for the Camera", "Voice and Diction"] },
+  { years: "2010", school: "Grand Canyon University", role: "Curriculum consultant", courses: ["Acting I", "Acting II", "Acting for the Camera"] },
+  { years: "2006–07", school: "Illinois State University", role: "Assistant Professor", courses: ["Acting I", "Acting for Non-Majors", "Oral Interpretation", "Experiencing Theatre"] },
+  { years: "2004–06", school: "Illinois Shakespeare Festival", role: "Touring education artist", courses: ["Shakespeare monologues", "Theatre of the Oppressed", "Stage combat"] },
+  { years: "2003–04", school: "Childsplay", role: "Teaching artist", courses: ["K–12 play creation", "Creative drama, grades 2–3"] },
+  { years: "1999–2000", school: "Peoria Unified School District", role: "Summer Theatre Academy director", courses: ["Musicals and short plays"] },
+];
+
+const academyCourses = ["Acting 1–8", "Shakespeare and American realism", "Musical theatre and film acting", "Movement and voice", "Stage design", "Technical theatre", "Film production 1–8", "Film studies"];
+
+const commitments = [
+  ["Trauma-informed safeguarding", "Clear physical and emotional boundaries, adapted rehearsal pacing and strict child-safety standards."],
+  ["Barrier-free participation", "Flexible rehearsal and casting for students balancing jobs or family, with no home technology required."],
+  ["An affirming rehearsal room", "Early pronoun affirmation, culturally representative material and inclusive casting."],
+  ["Every age and ability", "Staging and evaluation adapted for physical, cognitive and emotional differences, from second grade to adult learners."],
+];
+
+const schools = ["USC School of Cinematic Arts", "UCLA", "Cornell", "Columbia College", "Pepperdine", "Berklee", "NYCDA", "AMDA", "Arizona State", "University of Arizona", "Northern Arizona"];
+---
+<SiteLayout title="Teaching" description="Joe Flowers has taught theatre since 1999, from youth programs to college acting, and leads the theatre program at North Valley Arts Academies.">
+  <PageBanner
+    title="Teaching"
+    lede="Twenty years teaching acting, from second graders to college and adult learners."
+    image="/media/banners/teaching.jpg"
+    alt="Come From Away at North Valley Arts Academies: the student company mid-scene on a blue-lit set"
+    focus="55% 45%"
+  />
+
+  <div class="wrap">
+    <ul class="facts section" aria-label="At a glance">
+      <li><strong>Teacher of the Year</strong><span>Arizona Thespians, 2022</span></li>
+      <li><strong>Director of Theatre</strong><span>North Valley Arts Academies, since 2007</span></li>
+      <li><strong>College faculty</strong><span>Paradise Valley CC, Scottsdale CC, Illinois State</span></li>
+      <li><strong>60+ young artists</strong><span>Ten summers with Free Arts of Arizona</span></li>
+    </ul>
+
+    <section class="section academy" aria-labelledby="academy-title">
+      <div class="collage">
+        <img class="big" src="/media/banners/teaching-company.jpg" alt="The full student company of Chicago gathered beneath the lit Chicago marquee" loading="lazy" data-reveal />
+        <img class="small" src="/media/banners/teaching-dance.jpg" alt="Footloose: students mid-dance in bright party clothes" loading="lazy" data-reveal />
+      </div>
+      <div class="academy-copy">
+        <h2 id="academy-title">North Valley Arts Academies</h2>
+        <p class="kicker-line">Director of Theatre · 2007 to present</p>
+        <p>Joe grew a small high school department of 12 students into a district-recognized honors arts magnet for grades 5 through 12, with a conservatory-style curriculum taught at the high school level.</p>
+        <blockquote class="pull">“Safe, respectful, and barrier-free performing arts environments where young people from every background can grow as artists, leaders, and compassionate human beings.”<cite>Joe’s teaching commitment</cite></blockquote>
+        <ul class="badges">{academyCourses.map((course) => <li>{course}</li>)}</ul>
+        <div class="actions"><a class="text-link" href="https://www.nvaadrama.com" rel="noopener" target="_blank">Visit NVAA Theatre (nvaadrama.com)</a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="commitments-title">
+      <div class="section-head"><h2 id="commitments-title">A safe room for every student</h2><p>How Joe runs a rehearsal hall and a classroom.</p></div>
+      <ul class="commitments">
+        {commitments.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+      </ul>
+    </section>
+
+    <section class="section" aria-labelledby="college-title">
+      <div class="section-head"><h2 id="college-title">Classrooms and companies</h2><p>College teaching and teaching-artist work.</p></div>
+      <ol class="timeline">
+        {timeline.map(({ years, school, role, courses }) => (
+          <li>
+            <span class="years">{years}</span>
+            <div><h3>{school}</h3><p>{role}</p></div>
+            <ul class="badges">{courses.map((course) => <li>{course}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+    </section>
+  </div>
+
+  <section class="statement" aria-labelledby="freearts-title">
+    <div class="wrap statement-grid">
+      <div>
+      <h2 id="freearts-title" class="statement-label">Free Arts of Arizona summer theatre · Herberger Theater Center · 2010–2020</h2>
+      <p class="statement-text">Ten summers, ten original plays written from the true stories of young people in shelters, foster care and treatment programs.</p>
+      <p class="muted">Joe led trauma-informed rehearsals for more than sixty young artists, with a team of dance, music, vocal and visual teaching artists, and brought each story to a public stage.</p>
+      </div>
+      <figure class="photo-slot" aria-label="Photo coming soon"><span>Free Arts photo<br />coming soon</span></figure>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="section coaching" id="coaching" aria-labelledby="coaching-title">
+      <div>
+        <h2 id="coaching-title">Private coaching</h2>
+        <p class="kicker-line">Since 2000</p>
+        <p>One-on-one coaching for:</p>
+        <ul class="badges">{coaching.auditions.map((item) => <li>{item}</li>)}</ul>
+        <p class="note">He coached eleven ACTF Region III Irene Ryan nominees in 2007; four were finalists.</p>
+        <div class="actions"><a class="pill" href="mailto:joe@joeflowers.com?subject=Coaching">Ask about coaching</a></div>
+      </div>
+      <div>
+        <p class="accepted-label">Coached students have been admitted to</p>
+        <ul class="school-wall" aria-label="Schools">{schools.map((school) => <li>{school}</li>)}</ul>
+        <details class="full-list">
+          <summary>Full program names</summary>
+          <ul>{coaching.schools.map((school) => <li>{school}</li>)}</ul>
+        </details>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+<style>
+  .kicker-line { color: var(--red); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .academy { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .collage { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; }
+  .collage img { width: 100%; object-fit: cover; }
+  .collage .big { grid-column: 1 / 10; grid-row: 1; aspect-ratio: 4 / 3; }
+  .collage .small { grid-column: 7 / 13; grid-row: 1; aspect-ratio: 1; margin-bottom: -12%; border: 6px solid var(--bg); }
+  .academy-copy > p { max-width: 46ch; }
+  .pull { margin: 1.75rem 0; padding: 0; font: 700 clamp(1.2rem, 2vw, 1.5rem)/1.3 var(--display); letter-spacing: -.02em; max-width: 32ch; }
+  .pull cite { display: block; margin-top: .75rem; font: 600 .8rem/1 Figtree, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  @media (min-width: 900px) { .academy { grid-template-columns: 1.1fr 1fr; } }
+
+  .commitments { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1.5rem clamp(1.5rem, 3vw, 2.5rem); }
+  .commitments li { margin: 0; padding-top: 1.1rem; border-top: 2px solid var(--red); }
+  .commitments h3 { margin-bottom: .5rem; font-size: 1.15rem; }
+  .commitments p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  .timeline { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+  .timeline > li { display: grid; gap: .6rem 2rem; margin: 0; padding: 1.5rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .years { font: 800 clamp(1.4rem, 2.4vw, 1.9rem)/1 var(--display); letter-spacing: -.03em; color: var(--red); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .timeline h3 { margin: 0 0 .2rem; }
+  .timeline p { margin: 0; color: var(--muted); }
+  @media (min-width: 900px) { .timeline > li { grid-template-columns: 11.5rem minmax(0, 1fr) minmax(0, 1.2fr); } }
+
+  .statement { background: var(--panel); border-block: 1px solid var(--line); padding-block: clamp(4rem, 10vw, 7rem); margin-bottom: var(--section); }
+  .statement-label { font: 700 .8rem/1.4 Figtree, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #cf7064; margin-bottom: 1.5rem; }
+  .statement-text { font: 800 clamp(1.7rem, 3.8vw, 3rem)/1.15 var(--display); letter-spacing: -.03em; max-width: 26ch; margin-bottom: 1.5rem; text-wrap: balance; }
+  .statement .muted { max-width: 52ch; }
+  .statement-grid { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  @media (min-width: 900px) { .statement-grid { grid-template-columns: 1.3fr 1fr; } }
+  /* Placeholder until the Free Arts photo arrives; swap for an <img> with the same aspect ratio. */
+  .photo-slot { display: grid; place-items: center; margin: 0; aspect-ratio: 4 / 5; max-height: 32rem; border: 1px dashed #5c5852; background: repeating-linear-gradient(135deg, #1d1c1a 0 14px, #181715 14px 28px); color: var(--muted); font-size: .85rem; font-weight: 700; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+
+  .coaching { display: grid; gap: 3rem clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 6rem; }
+  @media (min-width: 900px) { .coaching { grid-template-columns: 1fr 1.2fr; } }
+  .coaching .badges { margin-bottom: 1.5rem; }
+  .note { color: var(--muted); font-size: .95rem; }
+  .accepted-label { color: var(--muted); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+  .school-wall { list-style: none; padding: 0; margin: 0 0 1.5rem; font: 800 clamp(1.4rem, 2.8vw, 2.1rem)/1.3 var(--display); letter-spacing: -.03em; text-wrap: pretty; }
+  .school-wall li { display: inline; margin: 0; white-space: nowrap; }
+  .school-wall li:not(:last-child)::after { content: "/"; margin: 0 .55rem; color: var(--red); font-weight: 400; }
+  .full-list summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  .full-list ul { margin-top: .75rem; color: var(--muted); font-size: .95rem; }
+</style>

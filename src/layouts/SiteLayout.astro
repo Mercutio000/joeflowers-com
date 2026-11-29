@@ -1,0 +1,96 @@
+---
+import { navigation, contactHref } from "../content/navigation";
+import { resumePdf } from "../content/legacy";
+import "../styles/site.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Joe Flowers is a theatre director, educator, and actor in Phoenix, Arizona." } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, "");
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{title === "Joe Flowers" ? title : `${title} | Joe Flowers`}</title>
+    <script is:inline>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="masthead">
+      <div class="wrap masthead-inner">
+        <a class="wordmark" href="/">Joe Flowers</a>
+        <nav id="main-nav" aria-label="Main">
+          {navigation.map(({ label, href }) => (
+            <a href={href} aria-current={href === current ? "page" : undefined}>{label}</a>
+          ))}
+        </nav>
+        <div class="masthead-actions">
+          <a class="pill" href={contactHref}>Get in touch</a>
+          <button class="menu-button" type="button" aria-expanded="false" aria-controls="main-nav" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>Menu</button>
+        </div>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <div>
+          <a class="wordmark" href="/">Joe Flowers</a>
+          <p>Director · Educator · Actor · Phoenix, Arizona</p>
+        </div>
+        <ul class="footer-links" aria-label="Contact and documents">
+          <li><a href="mailto:joe@joeflowers.com">joe@joeflowers.com</a></li>
+          <li><a href="/media/Joe-Flowers-CV.pdf">CV (PDF)</a> · <a href={resumePdf}>Acting résumé</a></li>
+          <li>Talent of Leighton Agency · <a href="tel:+14807048800">(480) 704-8800</a></li>
+        </ul>
+        <nav aria-label="Footer">
+          {navigation.map(({ label, href }) => <a href={href}>{label}</a>)}
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
+<script>
+  // Outside sites, email links and documents (PDFs) open in a new tab; in-site navigation stays put.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("a[href]")) {
+    const url = new URL(link.href, location.href);
+    const external = /^https?:$/.test(url.protocol) && url.origin !== location.origin;
+    if (external || url.protocol === "mailto:" || /\.pdf$/i.test(url.pathname)) {
+      link.target = "_blank";
+      link.rel = "noopener";
+    }
+  }
+
+  // Lights up: photos fade in from dark as they scroll into view. Content is visible without JS or with reduced motion.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches && "IntersectionObserver" in window) {
+    const images = document.querySelectorAll<HTMLElement>("main [data-reveal]");
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("revealed");
+        observer.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -8% 0px" });
+    images.forEach((image) => { image.classList.add("will-reveal"); observer.observe(image); });
+  }
+
+  const button = document.querySelector<HTMLButtonElement>(".menu-button")!;
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    button.setAttribute("aria-expanded", String(button.getAttribute("aria-expanded") !== "true"));
+  });
+  button.closest("header")?.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && button.getAttribute("aria-expanded") === "true") {
+      button.setAttribute("aria-expanded", "false");
+      button.focus();
+    }
+  });
+</script>

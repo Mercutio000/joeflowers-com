@@ -1,0 +1,377 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/current-site/pages/theatricalreel.html"
+        ],
+        "createdAt": "2026-11-29T19:57:20.215Z",
+        "reason": "Claude: archived scrape of the old Squarespace site, kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/current-site/pages/resume.html"
+        ],
+        "createdAt": "2026-11-29T19:57:20.286Z",
+        "reason": "Claude: archived scrape of the old Squarespace site, kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/current-site/pages/headshots.html"
+        ],
+        "createdAt": "2026-11-29T19:57:20.386Z",
+        "reason": "Claude: archived scrape of the old Squarespace site, kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/current-site/pages/directing.html"
+        ],
+        "createdAt": "2026-11-29T19:57:20.473Z",
+        "reason": "Claude: archived scrape of the old Squarespace site, kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/current-site/pages/commercialreel.html"
+        ],
+        "createdAt": "2026-11-29T19:57:20.575Z",
+        "reason": "Claude: archived scrape of the old Squarespace site, kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/current-site/pages/coaching.html"
+        ],
+        "createdAt": "2026-11-29T19:57:20.668Z",
+        "reason": "Claude: archived scrape of the old Squarespace site, kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/current-site/pages/bio-contact.html"
+        ],
+        "createdAt": "2026-11-29T19:57:20.747Z",
+        "reason": "Claude: archived scrape of the old Squarespace site, kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/current-site/pages/home.html"
+        ],
+        "createdAt": "2026-11-29T19:57:20.828Z",
+        "reason": "Claude: archived scrape of the old Squarespace site, kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/current-site/pages/on-set.html"
+        ],
+        "createdAt": "2026-11-29T19:57:20.924Z",
+        "reason": "Claude: archived scrape of the old Squarespace site, kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/chicago-2025.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.277Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/come-from-away-2026.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.353Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/footloose-2022.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.419Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/hadestown-2024.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.486Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/macbeth-2016.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.551Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/peter-and-the-starcatcher-2016.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.615Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/rock-of-ages-2017.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.678Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/romeo-and-juliet-2023.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.742Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/spamalot-2019.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.820Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/the-addams-family-2016.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.898Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/the-crucible-2022.html"
+        ],
+        "createdAt": "2026-11-29T20:35:11.975Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/the-laramie-project-2017.html"
+        ],
+        "createdAt": "2026-11-29T20:35:12.055Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/the-lion-the-witch-and-the-wardrobe-2025.html"
+        ],
+        "createdAt": "2026-11-29T20:35:12.130Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/the-odd-couple-2026.html"
+        ],
+        "createdAt": "2026-11-29T20:35:12.210Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/tink-2023.html"
+        ],
+        "createdAt": "2026-11-29T20:35:12.277Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/urinetown-2021.html"
+        ],
+        "createdAt": "2026-11-29T20:35:12.350Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/willy-wonka-2019.html"
+        ],
+        "createdAt": "2026-11-29T20:35:12.419Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/past.html"
+        ],
+        "createdAt": "2026-11-29T20:35:12.483Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/design-options/option-c-editorial.html"
+        ],
+        "createdAt": "2026-11-29T20:49:41.528Z",
+        "reason": "Claude: hero is a full-bleed photograph by design; text inside has 4rem block padding"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "docs/design-options/_old/option-b-prompt-book.html"
+        ],
+        "createdAt": "2026-11-29T20:50:06.939Z",
+        "reason": "Claude: superseded draft kept in _old for reference only, not shipping"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "docs/design-options/_old/option-c-stage-gel.html"
+        ],
+        "createdAt": "2026-11-29T20:50:07.030Z",
+        "reason": "Claude: superseded draft kept in _old for reference only, not shipping"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "docs/design-options/_old/option-c-editorial-v1.html"
+        ],
+        "createdAt": "2026-11-29T21:55:31.568Z",
+        "reason": "Claude: superseded draft kept in _old for reference only"
+      },
+      {
+        "rule": "broken-image",
+        "value": "*",
+        "files": [
+          "src/components/ProductionDialog.astro"
+        ],
+        "createdAt": "2026-11-29T22:01:11.660Z",
+        "reason": "Claude: gallery <img> sits inside a closed <dialog>; script sets src (line 75) before the dialog can open"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/the-odd-couple-2012.html"
+        ],
+        "createdAt": "2026-11-29T22:11:56.240Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/awesome-80s-prom-2012.html"
+        ],
+        "createdAt": "2026-11-29T22:11:56.429Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/midsummer-jersey-2013.html"
+        ],
+        "createdAt": "2026-11-29T22:11:56.606Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/bye-bye-birdie-2013.html"
+        ],
+        "createdAt": "2026-11-29T22:11:56.779Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/high-school-musical-2014.html"
+        ],
+        "createdAt": "2026-11-29T22:11:56.995Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/12-angry-jurors-2014.html"
+        ],
+        "createdAt": "2026-11-29T22:11:57.169Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/all-that-jazz-2015.html"
+        ],
+        "createdAt": "2026-11-29T22:11:57.334Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/fools-2015.html"
+        ],
+        "createdAt": "2026-11-29T22:11:57.496Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "docs/source/nvaa/pages/rumors-2018.html"
+        ],
+        "createdAt": "2026-11-29T22:11:57.684Z",
+        "reason": "Claude: archived scrape of nvaadrama.com kept as source reference, not authored design"
+      }
+    ]
+  }
+}

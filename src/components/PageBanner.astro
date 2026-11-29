@@ -1,0 +1,33 @@
+---
+interface Props {
+  title: string;
+  lede: string;
+  image: string;
+  alt: string;
+  /** CSS object-position for the photo, so the subject stays in frame at every width. */
+  focus?: string;
+  /** Mute strong color casts so the photo sits in the dark palette. */
+  muted?: boolean;
+}
+const { title, lede, image, alt, focus = "50% 50%", muted = false } = Astro.props;
+---
+<header class="banner">
+  <img src={image} alt={alt} style={`object-position:${focus}`} class:list={[{ muted }]} fetchpriority="high" />
+  <div class="wrap banner-copy">
+    <h1>{title}</h1>
+    <p>{lede}</p>
+    <slot />
+  </div>
+</header>
+
+<style>
+  .banner { position: relative; display: grid; align-items: end; min-height: min(66svh, 38rem); margin-bottom: clamp(2.5rem, 6vw, 4.5rem); overflow: hidden; background: #000; }
+  .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .9; animation: lights-up 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+  .banner::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(10 10 10 / .85) 0%, rgb(10 10 10 / .45) 38%, transparent 65%), linear-gradient(180deg, rgb(10 10 10 / .4) 0%, transparent 22%, transparent 55%, var(--bg) 100%); }
+  .banner-copy { position: relative; z-index: 1; justify-self: stretch; padding-block: 6rem clamp(1.5rem, 4vw, 2.5rem); }
+  .banner h1 { font-size: clamp(3.4rem, 10vw, 6rem); line-height: .9; margin-bottom: .3em; }
+  .banner p { max-width: 38ch; text-wrap: balance; margin: 0; font-size: clamp(1.1rem, 1.9vw, 1.35rem); line-height: 1.5; color: #e2dfd8; }
+  .banner img.muted { filter: saturate(.3) brightness(.85) contrast(1.05); }
+  @keyframes lights-up { from { opacity: 0; transform: scale(1.04); } }
+  @media (prefers-reduced-motion: reduce) { .banner img { animation: none; } }
+</style>

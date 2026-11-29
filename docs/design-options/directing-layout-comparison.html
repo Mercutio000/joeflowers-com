@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Joe Flowers | Directing layout comparison</title>
+  <style>
+    @font-face {
+      font-family: Figtree;
+      src: url("fonts/figtree-latin.woff2") format("woff2");
+      font-weight: 300 900;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("fonts/bricolage-grotesque-latin.woff2") format("woff2");
+      font-weight: 200 800;
+      font-display: swap;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font: 400 1rem/1.5 Figtree, var(--font-sans, system-ui), sans-serif; }
+    main { display: grid; gap: 1.3rem; }
+    .option > h2 { margin: 0 0 .45rem; font-size: 1rem; }
+    .sample {
+      padding: clamp(1rem, 4vw, 2rem);
+      border-radius: var(--radius, .65rem);
+      background: #0a0a0a;
+      color: #f2f1ee;
+    }
+    h3, h4, p, figure { margin: 0; }
+    h3 { font: 800 1.85rem/1 "Bricolage Grotesque", Figtree, system-ui, sans-serif; letter-spacing: -.035em; }
+    .bio { max-width: 54ch; margin-top: .55rem; color: #dcd7cc; }
+    .credentials { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .75rem 0 1.25rem; }
+    .credentials li { padding: .2rem .6rem; border: 1px solid #52504b; border-radius: 99rem; font-size: .8rem; }
+    .work { padding-top: 1rem; border-top: 1px solid #34312e; }
+    .work h3::before { content: ""; display: block; width: 1.8rem; height: 2px; margin-bottom: .55rem; background: #c0625a; }
+    .work-heading { display: flex; align-items: end; justify-content: space-between; gap: .5rem; margin-bottom: .65rem; }
+    .controls { display: flex; gap: .35rem; }
+    button { width: 2.5rem; height: 2.5rem; border: 1px solid #6b675e; border-radius: 50%; background: transparent; color: #f2f1ee; cursor: pointer; font: inherit; }
+    button:hover { background: #dcd7cc; color: #1b1a17; }
+    :focus-visible { outline: 2px solid #c0625a; outline-offset: 3px; }
+    .carousel { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; overflow-x: auto; scrollbar-width: thin; scrollbar-color: #6b675e #161616; scroll-snap-type: x mandatory; }
+    .carousel figure { scroll-snap-align: start; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    img { display: block; width: 100%; aspect-ratio: 2.5; object-fit: cover; background: #161616; }
+    .grid img { aspect-ratio: 1.7; }
+    figcaption { padding: .5rem 0 .35rem; }
+    h4 { font-size: 1.15rem; }
+    figcaption p { font-size: .86rem; color: #bbb7ae; }
+    @media (max-width: 480px) {
+      .grid { grid-template-columns: 1fr; }
+      img { aspect-ratio: 1.55; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .carousel { scroll-behavior: smooth; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <section class="option" aria-labelledby="carousel-title">
+    <h2 id="carousel-title">A. Wide carousel</h2>
+    <div class="sample">
+      <h3>About Joe</h3>
+      <p class="bio">Joe Flowers directs and teaches theatre in Phoenix. He has led North Valley Arts Academy’s theatre program since 2007 and teaches acting at Paradise Valley Community College.</p>
+      <ul class="credentials">
+        <li>50+ productions directed</li>
+        <li>AZ Thespians Teacher of the Year</li>
+      </ul>
+      <section class="work" aria-labelledby="carousel-work-title">
+        <div class="work-heading">
+          <h3 id="carousel-work-title">Selected directing work</h3>
+          <div class="controls">
+            <button type="button" data-step="-1" aria-label="Previous production" aria-controls="productions">←</button>
+            <button type="button" data-step="1" aria-label="Next production" aria-controls="productions">→</button>
+          </div>
+        </div>
+        <div class="carousel" id="productions" tabindex="0" aria-label="Production photos">
+          <figure>
+            <img src="img/chicago-wide.jpg" alt="Chicago ensemble performing under red and white circus-tent draping">
+            <figcaption><h4>Chicago</h4><p>North Valley Arts Academy, 2025</p></figcaption>
+          </figure>
+          <figure>
+            <img src="img/hades-blue.jpg" alt="Hadestown performers on a blue-lit stage">
+            <figcaption><h4>Hadestown</h4><p>North Valley Arts Academy, 2024</p></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </section>
+  <section class="option" aria-labelledby="grid-title">
+    <h2 id="grid-title">B. Photo grid</h2>
+    <div class="sample">
+      <h3>About Joe</h3>
+      <p class="bio">Joe Flowers directs and teaches theatre in Phoenix. He has led North Valley Arts Academy’s theatre program since 2007 and teaches acting at Paradise Valley Community College.</p>
+      <ul class="credentials">
+        <li>50+ productions directed</li>
+        <li>AZ Thespians Teacher of the Year</li>
+      </ul>
+      <section class="work" aria-labelledby="grid-work-title">
+        <div class="work-heading"><h3 id="grid-work-title">Selected directing work</h3></div>
+        <div class="grid">
+          <figure>
+            <img src="img/chicago-wide.jpg" alt="Chicago ensemble performing under red and white circus-tent draping">
+            <figcaption><h4>Chicago</h4><p>North Valley Arts Academy, 2025</p></figcaption>
+          </figure>
+          <figure>
+            <img src="img/hades-blue.jpg" alt="Hadestown performers on a blue-lit stage">
+            <figcaption><h4>Hadestown</h4><p>North Valley Arts Academy, 2024</p></figcaption>
+          </figure>
+        </div>
+      </section>
+    </div>
+  </section>
+</main>
+<script>
+  const productions = document.querySelector("#productions");
+  const slides = [...productions.children];
+  for (const button of document.querySelectorAll("[data-step]")) {
+    button.addEventListener("click", () => {
+      const current = Math.round(productions.scrollLeft / productions.clientWidth);
+      const next = (current + Number(button.dataset.step) + slides.length) % slides.length;
+      productions.scrollTo({ left: next * productions.clientWidth });
+    });
+  }
+</script>
+</body>
+</html>

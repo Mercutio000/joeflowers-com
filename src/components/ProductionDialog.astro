@@ -1,0 +1,171 @@
+---
+import type { Production } from "../content/productions";
+
+interface Props {
+  productions: readonly Production[];
+}
+const { productions } = Astro.props;
+const data = JSON.stringify(productions).replace(/</g, "\\u003c");
+---
+<dialog class="production-dialog" aria-labelledby="production-dialog-title">
+  <div class="dialog-inner">
+    <div class="dialog-head">
+      <div>
+        <h2 id="production-dialog-title"></h2>
+        <p class="credit"></p>
+      </div>
+      <button type="button" class="circle-button" data-close-gallery aria-label="Close gallery" autofocus><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <ul class="photo-grid" aria-label="Photos"></ul>
+    <p class="photo-credit"></p>
+  </div>
+  <script is:inline type="application/json" class="production-gallery-data" set:html={data}></script>
+</dialog>
+
+<dialog class="lightbox" aria-label="Photo">
+  <img alt="" />
+  <p class="gallery-error" hidden>Photo unavailable.</p>
+  <button type="button" class="circle-button lb-close" data-close-photo aria-label="Back to all photos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="gallery-steps">
+    <button type="button" class="circle-button" data-gallery-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <output aria-live="polite"></output>
+    <button type="button" class="circle-button" data-gallery-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</dialog>
+
+<style>
+  .production-dialog { padding: 0; margin: auto; width: min(80rem, calc(100% - 1.5rem)); max-width: none; max-height: calc(100dvh - 3rem); border: 1px solid var(--line); border-radius: .7rem; color: var(--text); background: #10100f; overscroll-behavior: contain; }
+  .production-dialog::backdrop, .lightbox::backdrop { background: rgb(0 0 0 / .92); backdrop-filter: blur(6px); }
+  .dialog-inner { padding: clamp(1rem, 3vw, 2rem); }
+  .dialog-head { position: sticky; top: calc(-1 * clamp(1rem, 3vw, 2rem)); z-index: 1; display: flex; gap: 1rem; align-items: flex-start; justify-content: space-between; margin: calc(-1 * clamp(1rem, 3vw, 2rem)) calc(-1 * clamp(1rem, 3vw, 2rem)) 1.5rem; padding: clamp(1rem, 3vw, 2rem); background: #10100f; border-bottom: 1px solid var(--line); }
+  .dialog-head h2 { margin: 0; font-size: clamp(1.55rem, 5vw, 3rem); }
+  .dialog-head button { font-size: 1.45rem; flex: none; }
+  .credit { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; }
+  .photo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: clamp(.5rem, 1.2vw, .85rem); }
+  .photo-grid :global(li) { margin: 0; }
+  .photo-grid :global(button) { display: block; width: 100%; padding: 0; border: 0; background: var(--panel); cursor: zoom-in; }
+  .photo-grid :global(img) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: opacity .25s ease; }
+  .photo-grid :global(button:hover img) { opacity: .8; }
+  .photo-grid :global(button:focus-visible) { outline-offset: 3px; }
+  .photo-credit { margin: 1.25rem 0 0; color: var(--muted); font-size: .8rem; }
+
+  .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--text); overscroll-behavior: contain; }
+  .lightbox[open] { display: grid; place-items: center; }
+  .lightbox img { max-width: 100%; max-height: 100dvh; object-fit: contain; }
+  .lb-close { position: absolute; top: 1rem; right: 1rem; font-size: 1.45rem; background: rgb(0 0 0 / .55); }
+  .gallery-steps { position: absolute; bottom: 1rem; left: 50%; translate: -50% 0; display: flex; gap: .75rem; align-items: center; padding: .4rem; border-radius: 99rem; background: rgb(0 0 0 / .6); }
+  .gallery-steps output { min-width: 4.1rem; text-align: center; color: var(--text); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .gallery-error { margin: 0; color: var(--muted); }
+</style>
+
+<script>
+  import type { Production } from "../content/productions";
+
+  const dialog = document.querySelector<HTMLDialogElement>(".production-dialog");
+  const lightbox = document.querySelector<HTMLDialogElement>(".lightbox");
+  if (dialog && lightbox) {
+    const data = dialog.querySelector(".production-gallery-data")!.textContent!;
+    const productions = new Map((JSON.parse(data) as Production[]).map((production) => [production.id, production]));
+    const title = dialog.querySelector("h2")!;
+    const credit = dialog.querySelector(".credit")!;
+    const photoCredit = dialog.querySelector(".photo-credit")!;
+    const grid = dialog.querySelector<HTMLUListElement>(".photo-grid")!;
+    const image = lightbox.querySelector("img")!;
+    const error = lightbox.querySelector<HTMLElement>(".gallery-error")!;
+    const steps = lightbox.querySelector<HTMLElement>(".gallery-steps")!;
+    const count = lightbox.querySelector("output")!;
+    let current: Production | undefined;
+    let index = 0;
+    let trigger: HTMLAnchorElement | undefined;
+    let thumb: HTMLButtonElement | undefined;
+
+    function showPhoto() {
+      if (!current) return;
+      const photo = current.photos[index];
+      error.hidden = true;
+      image.hidden = false;
+      image.alt = photo.alt;
+      image.src = photo.src;
+      count.value = `${index + 1} of ${current.photos.length}`;
+      const next = current.photos[(index + 1) % current.photos.length];
+      if (next) new Image().src = next.src;
+    }
+
+    function advance(step: number) {
+      if (!current || current.photos.length < 2) return;
+      index = (index + step + current.photos.length) % current.photos.length;
+      showPhoto();
+    }
+
+    image.addEventListener("error", () => {
+      if (!lightbox.open) return;
+      image.hidden = true;
+      error.hidden = false;
+    });
+
+    grid.addEventListener("click", (event) => {
+      const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-index]");
+      if (!button || !current) return;
+      thumb = button;
+      index = Number(button.dataset.index);
+      steps.hidden = current.photos.length < 2;
+      showPhoto();
+      lightbox.showModal();
+    });
+
+    for (const anchor of document.querySelectorAll<HTMLAnchorElement>("[data-production]")) {
+      anchor.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
+        const production = productions.get(anchor.dataset.production!);
+        if (!production?.photos.length || dialog.open) return;
+        event.preventDefault();
+        trigger = anchor;
+        current = production;
+        title.textContent = production.title;
+        credit.textContent = [production.year, production.note, `${production.photos.length} photos`].filter(Boolean).join(" · ");
+        photoCredit.textContent = production.photos[0].credit ?? "";
+        grid.replaceChildren(...production.photos.map((photo, i) => {
+          const li = document.createElement("li");
+          const button = document.createElement("button");
+          button.type = "button";
+          button.dataset.index = String(i);
+          button.setAttribute("aria-label", `View photo ${i + 1} of ${production.photos.length}`);
+          const img = document.createElement("img");
+          img.src = photo.src;
+          img.alt = photo.alt;
+          img.loading = "lazy";
+          img.decoding = "async";
+          button.append(img);
+          li.append(button);
+          return li;
+        }));
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    }
+
+    dialog.querySelector("[data-close-gallery]")!.addEventListener("click", () => dialog.close());
+    lightbox.querySelector("[data-close-photo]")!.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
+    for (const button of lightbox.querySelectorAll<HTMLButtonElement>("[data-gallery-step]")) {
+      button.addEventListener("click", () => advance(Number(button.dataset.galleryStep)));
+    }
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        advance(event.key === "ArrowRight" ? 1 : -1);
+      }
+    });
+    lightbox.addEventListener("close", () => {
+      image.removeAttribute("src");
+      const target = grid.querySelector<HTMLButtonElement>(`button[data-index="${index}"]`) ?? thumb;
+      target?.focus({ preventScroll: false });
+    });
+    dialog.addEventListener("close", () => {
+      grid.replaceChildren();
+      trigger?.focus({ preventScroll: true });
+      trigger = undefined;
+      current = undefined;
+    });
+  }
+</script>

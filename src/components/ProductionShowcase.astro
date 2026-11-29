@@ -1,0 +1,52 @@
+---
+import ProductionDialog from "./ProductionDialog.astro";
+import type { Production } from "../content/productions";
+
+interface Props {
+  productions: readonly Production[];
+  heading: string;
+  intro?: string;
+  /** Lead with the first production at double size. */
+  feature?: boolean;
+}
+const { productions, heading, intro, feature = false } = Astro.props;
+---
+<section class="showcase" aria-labelledby="shows-title">
+  <div class="section-head">
+    <h2 id="shows-title">{heading}</h2>
+    {intro && <p>{intro}</p>}
+  </div>
+  <div class:list={["production-list house-lights", { feature }]}>
+    {productions.map(({ id, title, year, note, lead, photos }) => (
+      <article class="production">
+        <a href={photos[0].src} data-production={id} aria-label={`${title}, open photo gallery`}>
+          <img src={lead.src} alt={lead.alt} loading="lazy" decoding="async" data-reveal />
+          <span class="production-title">{title}</span>
+          <span class="production-year">{year}</span>
+          <span class="production-meta">{note ? `${note} · ` : ""}{photos.length} photos</span>
+        </a>
+      </article>
+    ))}
+  </div>
+  <ProductionDialog productions={productions} />
+</section>
+
+<style>
+  .production-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: clamp(1rem, 2.5vw, 1.75rem); }
+  .production { min-width: 0; }
+  @media (min-width: 900px) {
+    .feature { grid-template-columns: 1.6fr 1fr; }
+    .feature .production:first-child { grid-row: span 2; }
+    .feature .production:first-child img { aspect-ratio: auto; height: 100%; min-height: 24rem; }
+    .feature .production:first-child a { height: 100%; grid-template-rows: 1fr auto auto; }
+    .feature .production:first-child .production-title { font-size: clamp(1.8rem, 3vw, 2.6rem); }
+  }
+  .production a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 1rem; text-decoration: none; }
+  .production img { grid-column: 1 / -1; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; background: var(--panel); margin-bottom: .85rem; transition: opacity .25s ease; }
+  .production a:hover img { opacity: .85; }
+  .production a:focus-visible { outline-offset: 4px; }
+  .production-title { font: 800 clamp(1.3rem, 2.2vw, 1.6rem)/1.1 var(--display); letter-spacing: -.03em; }
+  .production a:hover .production-title { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: .18em; }
+  .production-year { color: var(--muted); font-size: .9rem; font-variant-numeric: tabular-nums; }
+  .production-meta { grid-column: 1 / -1; margin-top: .2rem; color: var(--muted); font-size: .9rem; }
+</style>

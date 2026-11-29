@@ -1,0 +1,44 @@
+---
+import type { LegacyPhoto } from "../content/legacy";
+
+interface Props {
+  title: string;
+  videoId: string;
+  sourceUrl: string;
+  poster: LegacyPhoto;
+}
+const { title, videoId, sourceUrl, poster } = Astro.props;
+---
+<div class="reel" data-reel={videoId} data-title={title}>
+  <div class="reel-frame">
+    <img src={poster.src} alt={poster.alt} />
+    <button type="button" class="pill" hidden>Play {title.toLowerCase()}</button>
+  </div>
+  <p><a href={sourceUrl}>Watch on YouTube</a></p>
+</div>
+<style>
+  .reel { max-width: 62rem; }
+  .reel-frame { position: relative; display: grid; place-items: center; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+  .reel-frame > * { grid-area: 1 / 1; }
+  .reel-frame > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .reel-frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / .65), transparent 45%); pointer-events: none; }
+  .reel-frame > button { position: absolute; z-index: 1; left: 1rem; bottom: 1rem; }
+  .reel-frame:has(iframe)::after { display: none; }
+  .reel-frame > :global(iframe) { width: 100%; height: 100%; border: 0; }
+  .reel p { margin-top: .8rem; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-reel]").forEach((reel) => {
+    const button = reel.querySelector("button")!;
+    button.hidden = false;
+    button.addEventListener("click", () => {
+      const player = document.createElement("iframe");
+      player.title = reel.dataset.title!;
+      player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(reel.dataset.reel!)}?autoplay=1`;
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      player.allowFullscreen = true;
+      button.parentElement!.replaceChildren(player);
+      player.focus();
+    });
+  });
+</script>

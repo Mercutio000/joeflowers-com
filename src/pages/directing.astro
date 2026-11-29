@@ -1,0 +1,90 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ProductionShowcase from "../components/ProductionShowcase.astro";
+import PageBanner from "../components/PageBanner.astro";
+import { productions } from "../content/productions";
+
+const newestFirst = [...productions].sort((a, b) => b.year.localeCompare(a.year));
+
+const otherWork = [
+  { group: "Colleges and universities", items: [
+    ["26 Pebbles", "Paradise Valley CC · AriZoni Award, Best Media Design"],
+    ["Much Ado About Nothing · All My Sons", "Paradise Valley CC"],
+    ["Lysistrata · Bus Stop", "Paradise Valley CC"],
+    ["What I Did Last Summer · A Perfect Arrangement", "Paradise Valley CC"],
+    ["The Wedding Singer", "Scottsdale CC"],
+    ["The Comedy of Errors", "Grand Canyon University · AriZoni nominee, Best Director"],
+    ["All in the Timing", "Grand Canyon University"],
+    ["Frame 3:13 · A Fair Affair · Ike, Ike, Nye, Nye, Nye", "Arizona State University"],
+    ["The Problem", "Illinois State University"],
+  ]},
+  { group: "Youth theatre and devised work", items: [
+    ["Free Arts of Arizona summer theatre", "Ten original productions with youth, Herberger Theater Center, 2010–2020"],
+    ["Stories from the Front", "Verbatim docudrama from interviews with local veterans, 2013"],
+    ["Digital Life · The Bitter Night of 1924", "Student-devised and audience-interactive, 2018"],
+    ["Time", "Time-themed devised ensemble piece, 2014"],
+    ["Into the Woods · The Zoo Story · The Open Meeting", "Peoria Summer Academy"],
+  ]},
+  { group: "More school productions", items: [
+    ["Sub-Atomic · Squirrel Girl Goes to College", "Disney Theatricals pilots"],
+    ["Crazy for You · Guys and Dolls · Grease", "Paradise Valley Unified"],
+    ["Much Ado About Nothing · The Yellow Boat", "Paradise Valley Unified"],
+    ["Up the Down Staircase · Murder’s in the Heir", "Paradise Valley Unified"],
+    ["Out of the Frying Pan", "Paradise Valley Unified"],
+  ]},
+  { group: "Community theatre and film", items: [
+    ["The Gin Game", "Algonquin Theatre Company · AriZoni nominee, Best Director"],
+    ["The Drama", "Original TV pilot · Best TV Pilot at Moondance, Nevada and Kidz Filmz festivals"],
+    ["No Witnesses", "Short film, Rebel Films"],
+    ["Fight direction", "The Witch (2026), Anon(ymous) (2019), Cabaret (2016)"],
+  ]},
+];
+---
+<SiteLayout title="Directing" description="More than fifty-five productions directed by Joe Flowers, with photo galleries from North Valley Arts Academies.">
+  <PageBanner
+    title="Directing"
+    lede="More than fifty-five productions since 1998, most with young casts at North Valley Arts Academies."
+    image="/media/banners/directing.jpg"
+    alt="Hadestown at North Valley Arts Academies: Hades stands arms wide atop the scaffold set as the company kneels around the turntable in red and blue light"
+    focus="62% 45%"
+  />
+  <div class="wrap">
+
+    <ul class="facts section" aria-label="North Valley Arts Academies theatre since 2007">
+      <li><strong>90+ students</strong><span>Grown from 12 since 2007</span></li>
+      <li><strong>3,000+ audience a year</strong><span>Up from 350 in 2007</span></li>
+      <li><strong>$55,000 budget</strong><span>Grown from $5,000, fully self-sustaining</span></li>
+      <li><strong>First in Arizona</strong><span>Public school to stage Hadestown and Come From Away</span></li>
+      <li><strong>Disney pilot school</strong><span>Peter and the Starcatcher, plus Marvel one-acts Sub-Atomic and Squirrel Girl Goes to College</span></li>
+    </ul>
+
+    <div class="section">
+      <ProductionShowcase productions={newestFirst} heading="Production galleries" intro="North Valley Arts Academies at Shadow Mountain. Open a show to see its photos." />
+    </div>
+
+    <section class="section" aria-labelledby="other-title">
+      <div class="section-head">
+        <h2 id="other-title">Also directed</h2>
+        <p>Productions without a photo gallery.</p>
+      </div>
+      <div class="other-groups">
+        {otherWork.map(({ group, items }) => (
+          <div>
+            <h3>{group}</h3>
+            <ul class="credits">
+              {items.map(([title, detail]) => <li><span class="credit-title">{title}</span><span class="credit-detail">{detail}</span></li>)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+<style>
+  .other-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 2.5rem clamp(1.5rem, 3vw, 2.5rem); }
+  .other-groups h3 { margin-bottom: 1rem; padding-bottom: .6rem; border-bottom: 2px solid var(--red); font-size: 1rem; letter-spacing: .06em; text-transform: uppercase; font-family: Figtree, sans-serif; }
+  .credits { list-style: none; padding: 0; margin: 0; display: grid; gap: .85rem; }
+  .credits li { margin: 0; display: grid; }
+  .credit-title { font: 700 1.05rem/1.3 var(--display); letter-spacing: -.01em; }
+  .credit-detail { color: var(--muted); font-size: .85rem; line-height: 1.4; }
+</style>

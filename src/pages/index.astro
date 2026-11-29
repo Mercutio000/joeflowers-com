@@ -1,0 +1,107 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import ProductionShowcase from "../components/ProductionShowcase.astro";
+import LogoMarquee from "../components/LogoMarquee.astro";
+import { resumePdf } from "../content/legacy";
+import { featured, productions } from "../content/productions";
+---
+<SiteLayout title="Joe Flowers">
+  <section class="hero" aria-labelledby="hero-title">
+    <img class="hero-photo" src="/media/joe-hero.jpg" width="1800" height="2300" alt="Joe Flowers smiling in a red plaid shirt" fetchpriority="high" />
+    <div class="wrap hero-copy">
+      <h1 id="hero-title">Joe<br />Flowers</h1>
+      <p class="roles">Stage Director · Arts Educator · Actor</p>
+      <p class="hero-lede">Nineteen seasons leading young artists at North Valley Arts Academies, twenty years teaching acting, and more than fifty-five productions directed.</p>
+      <div class="actions">
+        <a class="pill" href="/directing">See the productions</a>
+        <a class="text-link" href="/media/Joe-Flowers-CV.pdf">Download CV (PDF)</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <ul class="facts home-facts" aria-label="At a glance">
+      <li><strong>Director of Theatre</strong><span>North Valley Arts Academies, since 2007</span></li>
+      <li><strong>Musical of the Year</strong><span>Hadestown, ASU Gammage Awards 2025–26</span></li>
+      <li><strong>Teacher of the Year</strong><span>Arizona Thespians, 2022</span></li>
+      <li class="logo-fact"><strong><span class="leighton-mark">Leighton<small>Agency</small></span><span class="visually-hidden">Leighton Agency</span></strong><span>Talent since 1997</span></li>
+      <li class="logo-fact"><strong><img src="/media/logos/sag-aftra.svg" alt="SAG-AFTRA" width="150" height="28" /></strong><span>Member since 2000</span></li>
+    </ul>
+  </div>
+
+  <LogoMarquee />
+
+  <div class="wrap">
+
+    <section class="section paths" aria-labelledby="paths-title">
+      <h2 id="paths-title" class="visually-hidden">Joe’s work</h2>
+      <a class="path" href="/directing">
+        <span class="path-label">Directing</span>
+        <span class="path-copy">Shakespeare, Arthur Miller and large-scale musicals with young casts. The first public school in Arizona to produce Hadestown and Come From Away.</span>
+        <span class="path-more">{productions.length} production galleries</span>
+      </a>
+      <a class="path" href="/teaching">
+        <span class="path-label">Teaching</span>
+        <span class="path-copy">A conservatory-style arts magnet, college acting for stage and camera, ten summers of youth theatre with Free Arts of Arizona, and private coaching.</span>
+        <span class="path-more">Classes and coaching</span>
+      </a>
+      <a class="path" href="/acting">
+        <span class="path-label">Acting</span>
+        <span class="path-copy">Fifty-plus stage roles and twenty-nine years of film and commercial work as a talent of Leighton Agency, for brands like Toyota, Honda and Adobe.</span>
+        <span class="path-more">Reels and headshots</span>
+      </a>
+    </section>
+
+    <div class="section">
+      <ProductionShowcase productions={featured} heading="Recent productions" intro="Open a show to see its photo gallery." feature />
+      <p class="see-all"><a class="text-link" href="/directing">All {productions.length} productions</a></p>
+    </div>
+
+    <section class="section closing" aria-labelledby="closing-title">
+      <h2 id="closing-title">Get in touch</h2>
+      <p class="muted">For directing, teaching, coaching or casting inquiries.</p>
+      <div class="actions">
+        <a class="pill" href="mailto:joe@joeflowers.com">joe@joeflowers.com</a>
+        <a class="text-link" href="/about">More about Joe</a>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+<style>
+  .hero { position: relative; display: grid; min-height: min(74svh, 44rem); background: #000; overflow: hidden; }
+  .hero-photo { position: absolute; inset: 0 0 0 auto; width: 58%; height: 100%; object-fit: cover; object-position: 50% 22%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(180deg, #000 72%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(90deg, transparent, #000 32%), linear-gradient(180deg, #000 72%, transparent); mask-composite: intersect; }
+  /* Lights up: the portrait rises out of the dark once, on load. */
+  .hero-photo { animation: lights-up 2s .1s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes lights-up { from { opacity: 0; transform: scale(1.05); filter: brightness(.3); } }
+  .hero-copy { position: relative; align-self: center; justify-self: stretch; padding-block: clamp(3rem, 8vw, 6rem); }
+  .hero h1 { font-size: clamp(3.6rem, 9vw, 6rem); margin-bottom: .35em; }
+  .roles { margin: 0 0 1.4rem; font-size: .9rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .roles::before { content: ""; display: block; width: 2.5rem; height: 3px; margin-bottom: 1rem; background: var(--red); }
+  .hero-lede { max-width: 34ch; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.55; color: #d6d3cc; }
+  .home-facts { margin-block: clamp(2.5rem, 6vw, 4rem) 0; }
+  @media (min-width: 1180px) { .home-facts { grid-template-columns: repeat(5, auto); gap: 0; } .home-facts li { padding-right: 2rem; white-space: nowrap; } .home-facts li:last-child { padding-right: 0; } }
+  .logo-fact strong { display: flex; align-items: center; height: 1.6rem; }
+  .logo-fact img { height: 1.15rem; width: auto; filter: brightness(0) invert(1); }
+  .leighton-mark { display: inline-grid; color: var(--text); font: 800 1.15rem/.85 var(--display); letter-spacing: -.03em; text-transform: uppercase; }
+  .leighton-mark small { font: 700 .5rem/1.5 Figtree, sans-serif; letter-spacing: .42em; color: var(--muted); }
+  .paths { display: grid; gap: 0; border-top: 1px solid var(--line); margin-top: clamp(2rem, 5vw, 3.5rem); }
+  .path { display: grid; gap: .4rem 3rem; padding: clamp(1.4rem, 3vw, 2.25rem) 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .path-label { font: 800 clamp(1.9rem, 4.5vw, 3.2rem)/1 var(--display); letter-spacing: -.04em; text-transform: uppercase; transition: color .2s ease; }
+  .path-copy { color: var(--muted); max-width: 48ch; }
+  .path-more { font-weight: 700; font-size: .95rem; }
+  .path-more::after { content: " →"; color: var(--red); }
+  .path:hover .path-label { color: var(--red); }
+  .see-all { margin-top: 1.75rem; }
+  .closing { padding-top: clamp(2.5rem, 6vw, 4rem); border-top: 1px solid var(--line); }
+  .closing h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); max-width: 18ch; }
+  @media (min-width: 860px) {
+    .path { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr) 12rem; align-items: baseline; }
+    .path-more { text-align: right; }
+  }
+  @media (max-width: 860px) {
+    .hero { align-items: end; min-height: 0; }
+    .hero-photo { position: relative; inset: auto; width: 100%; height: auto; aspect-ratio: 4 / 4.4; -webkit-mask-image: linear-gradient(180deg, #000 62%, transparent); mask-image: linear-gradient(180deg, #000 62%, transparent); }
+    .hero-copy { margin-top: -7rem; padding-top: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero-photo { animation: none; } }
+</style>

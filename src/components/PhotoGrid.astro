@@ -1,0 +1,15 @@
+---
+import type { LegacyPhoto } from "../content/legacy";
+
+interface Props {
+  photos: readonly LegacyPhoto[];
+}
+const { photos } = Astro.props;
+---
+<div class="image-grid">
+  {photos.map(({ src, alt, caption }) => caption ? (
+    <figure><a href={src}><img src={src} alt={alt} loading="lazy" decoding="async" data-reveal /></a><figcaption>{caption}</figcaption></figure>
+  ) : (
+    <a href={src}><img src={src} alt={alt} loading="lazy" decoding="async" data-reveal /></a>
+  ))}
+</div>

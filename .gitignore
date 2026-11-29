@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.astro/
+playwright-report/
+test-results/
+.superpowers/
+
+# Never publish: original CV has Joe's home address, phone and references.
+docs/source/cv/
+
+# Raw working material (large, or third-party captures); the site uses copies in public/.
+docs/source/nvaa/images/
+docs/source/nvaa/pages/
+docs/source/current-site/images/
+docs/source/current-site/pages/
+docs/source/current-site/site.css
+docs/source/references/
+docs/design-options/_old/
+.claude/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/critique/

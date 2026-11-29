@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joe Flowers · Option B, Portrait</title>
+<style>
+@font-face{font-family:"Gloock";font-weight:400;font-display:swap;src:url(fonts/gloock-400-latin.woff2) format("woff2")}
+@font-face{font-family:"Albert Sans";font-weight:100 900;font-display:swap;src:url(fonts/albert-sans-latin.woff2) format("woff2")}
+:root{--bg:#111111;--line:#2e2e2e;--text:#efefec;--mute:#a5a5a0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 1.0625rem/1.7 "Albert Sans",system-ui,sans-serif}
+::selection{background:var(--text);color:var(--bg)}
+:focus-visible{outline:2px solid var(--text);outline-offset:3px}
+a{color:inherit}
+h1,h2,h3{font-family:"Gloock",Georgia,serif;font-weight:400;margin:0;line-height:1.05}
+p{margin:0 0 1rem;max-width:60ch}
+
+.layout{display:grid}
+@media (min-width:960px){.layout{grid-template-columns:42% 1fr;min-height:100vh}}
+.panel{position:relative;min-height:75svh;background:#000;overflow:hidden}
+.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05)}
+.panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#11111100 50%,#111111e6 90%)}
+.panel .name{position:absolute;left:clamp(1.25rem,4vw,3rem);right:1.25rem;bottom:clamp(1.5rem,5vw,3rem);z-index:1}
+.panel h1{font-size:clamp(3.4rem,9vw,6rem)}
+.panel p{margin:.7rem 0 0;color:var(--mute);letter-spacing:.02em}
+.panel p b{color:var(--text);font-weight:600}
+
+.col{padding:0 clamp(1.25rem,5vw,4.5rem) 3rem;max-width:50rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.4rem 0;border-bottom:1px solid var(--line)}
+.top nav{display:flex;gap:1.4rem}
+.top nav a{text-decoration:none;color:var(--mute);font-weight:500}
+.top nav a:hover{color:var(--text)}
+@media (max-width:640px){.top nav{display:none}.top{justify-content:flex-end}}
+.btn{display:inline-block;text-decoration:none;font-weight:600;padding:.65rem 1.3rem;border-radius:3px;background:var(--text);color:var(--bg);border:1px solid var(--text)}
+.btn:hover{background:transparent;color:var(--text)}
+
+.intro{font-family:"Gloock",serif;font-size:clamp(1.6rem,3.2vw,2.2rem);line-height:1.35;margin:clamp(2.5rem,7vw,4.5rem) 0 2rem;max-width:24ch}
+.docs{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
+.docs a{display:flex;justify-content:space-between;padding:1rem 0;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600}
+.docs a:hover{color:var(--mute)}
+.docs small{color:var(--mute);font-weight:400}
+
+section{padding-top:clamp(3.5rem,8vw,5.5rem)}
+h2{font-size:clamp(2.3rem,5vw,3.2rem);margin-bottom:1.2rem}
+.shows{list-style:none;padding:0;margin:1.5rem 0 0;border-top:1px solid var(--line)}
+.shows li{padding:1rem 0;border-bottom:1px solid var(--line)}
+.shows h3{font-size:clamp(1.4rem,3vw,1.9rem)}
+.shows p{margin:.2rem 0 0;color:var(--mute);font-size:.95rem}
+
+.legend{margin-top:4rem;padding-top:2rem;border-top:1px solid var(--line);font-size:.95rem;color:var(--mute)}
+.sw{display:flex;gap:.6rem;margin:.8rem 0 1.2rem}
+.sw span{width:3.2rem;height:3.2rem;border-radius:4px;border:1px solid #3a3a3a}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside class="panel">
+    <img src="img/portrait-bw.jpg" alt="Black and white portrait of Joe Flowers">
+    <div class="name"><h1>Joe Flowers</h1><p><b>Director</b> · Educator · Actor · Phoenix</p></div>
+  </aside>
+  <main class="col">
+    <div class="top">
+      <nav aria-label="Main"><a href="#">Directing</a><a href="#">Teaching</a><a href="#">Acting</a><a href="#">About</a></nav>
+      <a class="btn" href="#">Contact</a>
+    </div>
+    <p class="intro">Joe has run the theatre program at North Valley Arts Academy since 2007 and directed more than fifty productions.</p>
+    <ul class="docs" aria-label="Downloads">
+      <li><a href="#">Academic CV <small>PDF</small></a></li>
+      <li><a href="#">Directing résumé <small>PDF</small></a></li>
+      <li><a href="#">Acting résumé <small>PDF</small></a></li>
+    </ul>
+    <section>
+      <h2>Directing</h2>
+      <ul class="shows">
+        <li><h3>Hadestown</h3><p>Best Musical, ASU Gammage High School Musical Theatre Awards</p></li>
+        <li><h3>Peter and the Starcatcher</h3><p>Disney Theatricals national pilot</p></li>
+        <li><h3>Come From Away</h3><p>North Valley Arts Academy</p></li>
+      </ul>
+    </section>
+    <div class="legend">
+      <b style="color:var(--text)">Option B · Portrait.</b> Inspired by Tony Lopresti and Hiro Kanagawa: a black-and-white portrait beside an editorial column, a serif typeface, résumés listed by audience. Black and white only.
+      <div class="sw" aria-hidden="true"><span style="background:#111"></span><span style="background:#2e2e2e"></span><span style="background:#a5a5a0"></span><span style="background:#efefec"></span></div>
+      Type: Gloock (headings), Albert Sans (text).
+    </div>
+  </main>
+</div>
+</body>
+</html>

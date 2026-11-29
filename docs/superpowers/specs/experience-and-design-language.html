@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joe Flowers: Experience &amp; Design Language</title>
+<style>
+:root{--bg:#faf7f2;--fg:#1d1b19;--mute:#5f5a53;--line:#ddd5c8;--card:#fff;--accent:#8a2b2b;
+--src:#1f6f43;--said:#1f4f8a;--prop:#8a5a00;--open:#a3262a}
+@media (prefers-color-scheme:dark){:root{--bg:#161412;--fg:#f1ece4;--mute:#a9a197;--line:#3a352f;--card:#1f1c19;--accent:#e08a7a;
+--src:#6fcf97;--said:#8ab8f5;--prop:#f0c06a;--open:#ff8a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:60rem;margin:0 auto;padding:0 16px 5rem}
+header{padding:3rem 0 1rem;border-bottom:2px solid var(--fg)}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.05;margin:0 0 .4rem;letter-spacing:-.02em}
+h2{font-size:1.6rem;margin:3rem 0 .6rem;padding-top:1rem;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;margin:1.4rem 0 .3rem;font-family:system-ui,sans-serif}
+p,li{max-width:46rem}
+.sub,.meta,table,.tag,nav{font-family:system-ui,sans-serif}
+.sub{color:var(--mute);margin:0}
+.meta{font-size:.85rem;color:var(--mute)}
+nav{display:flex;flex-wrap:wrap;gap:.4rem 1rem;margin:1rem 0;font-size:.9rem}
+a{color:var(--accent)}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+padding:.05rem .45rem;border-radius:3px;border:1px solid currentColor;vertical-align:.1em;margin-right:.4rem}
+.t-source{color:var(--src)}.t-said{color:var(--said)}.t-proposal{color:var(--prop)}.t-open{color:var(--open)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem;margin:1rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.swatch{height:3.2rem;border-radius:4px;border:1px solid var(--line);display:flex;align-items:end;padding:.3rem .5rem;font:.8rem system-ui,sans-serif}
+table{border-collapse:collapse;width:100%;font-size:.9rem;margin:1rem 0}
+th,td{border-bottom:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+th{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+.scroll{overflow-x:auto}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:.5rem}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px;display:block}
+.conflict{border:2px solid var(--open);background:color-mix(in srgb,var(--open) 8%,var(--card))}
+ul{padding-left:1.2rem}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <p class="sub">Living document · last updated 2026-11-29</p>
+  <h1>Joe Flowers: experience &amp; design language</h1>
+  <p class="sub">New joeflowers.com. Nothing is built until the written design doc is approved.</p>
+  <p class="meta">Tags:
+    <span class="tag t-source">Source</span>from his own documents
+    <span class="tag t-said">Said</span>operator/client said it
+    <span class="tag t-proposal">Proposal</span>AI idea, not accepted
+    <span class="tag t-open">Open</span>needs an answer</p>
+</header>
+
+<nav aria-label="Sections">
+<a href="#decided">1 Decided/open</a><a href="#purpose">2 Purpose</a><a href="#build">3 Build</a><a href="#sitemap">4 Site map</a>
+<a href="#voice">5 Voice</a><a href="#brand">6 Brand</a><a href="#samples">7 Samples</a><a href="#motion">8 Motion</a>
+<a href="#home">9 Home</a><a href="#pages">10 Pages</a><a href="#refs">11 References</a><a href="#gather">12 To gather</a>
+</nav>
+
+<h2 id="decided">1. Decided, and still open</h2>
+<h3>Decided</h3>
+<ul>
+<li><span class="tag t-said">Said</span>New site replaces www.joeflowers.com (Squarespace). (2026-11-29)</li>
+<li><span class="tag t-said">Said</span>Reason: Joe is applying to be Artistic Director of Valley Youth Theatre (VYT); he also has work since the old site was built. (2026-11-29)</li>
+<li><span class="tag t-said">Said</span>It must be a general site for Joe as director <em>and</em> actor, not VYT-only, while still working well for that audience. (2026-11-29)</li>
+<li><span class="tag t-said">Said</span>Outline and asset gathering run in parallel. (2026-11-29)</li>
+<li><span class="tag t-said">Said</span>Mobile and desktop get equal priority. (2026-11-29)</li>
+<li><span class="tag t-said">Said</span>Pivot: the site should focus more on Joe as director and teacher; acting stays but is secondary. Supersedes "director and actor evenly". (2026-11-29)</li>
+<li><span class="tag t-said">Said</span>Joe has been the main theatre person (directing and shows) at NVAA at Shadow Mountain for about 19 years; he has taught part-time across the Maricopa Community College District (PVCC, SCC, others). Confirmed by the CV: Director of Theatre, North Valley Arts Academy, 2007 to present; Adjunct Professor, Paradise Valley CC, since 2011 <span class="tag t-source">Source</span>CV, see <code>docs/source/cv.md</code>. (2026-11-29)</li>
+<li><span class="tag t-said">Said</span>Design-language phase first; build the real site after the look is agreed. Option C is the chosen direction (section 6). (2026-11-29)</li>
+<li><span class="tag t-said">Said</span>Keep the original public content and page structure, with Teaching replacing Coaching in the navigation. Add a short home About section with credentials, then a wide carousel of directing projects. <a href="2026-11-29-joe-flowers-redesign-design.md">Written redesign spec</a>.</li>
+</ul>
+<h3>Open</h3>
+<ul>
+<li><span class="tag t-open">Open</span>Final production photo selections and credits. Use the original bio and the CV as sources for the short homepage introduction.</li>
+</ul>
+<div class="card conflict"><strong>Conflict to watch.</strong> The old site and résumé present an <em>actor</em> ("Actor · Director · Coach"; "hire the guy next door"). The new brief makes directing and teaching co-equal or leading. <span class="tag t-proposal">Proposal</span>Rewrite positioning; keep acting as a full section.</div>
+
+<h2 id="purpose">2. Purpose and audience</h2>
+<p><span class="tag t-said">Said</span>Present Joe in the best possible way for a leadership role in youth theatre, and as a working director and actor.</p>
+<div class="grid">
+<div class="card"><h3>Primary visitor</h3><p><span class="tag t-proposal">Proposal</span>A hiring committee or board for a theatre/education leadership role (VYT first). Must be able to <strong>trust</strong> his record, <strong>understand</strong> his directing and teaching, and <strong>contact</strong> him.</p></div>
+<div class="card"><h3>Also</h3><p><span class="tag t-proposal">Proposal</span>Casting directors and agents (acting). Prospective coaching students and parents.</p></div>
+<div class="card"><h3>Device</h3><p><span class="tag t-said">Said</span>Mobile and desktop equal priority.</p></div>
+</div>
+<p><span class="tag t-proposal">Proposal</span>Context on VYT <span class="tag t-source">Source</span> vyt.com: Phoenix 501(c)(3) since 1989; mission "to inspire young people to be the best they can be"; "a safe place where young people from diverse backgrounds can learn and grow." No public job posting found.</p>
+
+<h2 id="build">3. Build and hosting</h2>
+<ul>
+<li><span class="tag t-proposal">Proposal</span>Static site (Astro), shared layout, small scripts only for effects.</li>
+<li><span class="tag t-proposal">Proposal</span>Contact form: small serverless function sending through Resend, reply-to set to visitor, hidden spam-trap field.</li>
+<li><span class="tag t-open">Open</span>Who controls joeflowers.com DNS and where it deploys. Deploy only after approval.</li>
+</ul>
+
+<h2 id="sitemap">4. Site map and navigation</h2>
+<p><span class="tag t-proposal">Proposal</span>Plain nav: Directing · Teaching · Acting · About, with a Contact button that is always visible. One next step per screen.</p>
+<p class="meta">Old site, for reference <span class="tag t-source">Source</span>: Home, Headshots, On Set, Commercial Reel, Theatrical Reel, Résumé, Directing, Coaching, Bio/Contact.</p>
+
+<h2 id="voice">5. Voice</h2>
+<ul>
+<li><span class="tag t-source">Source</span>Old voice: direct, casting-oriented ("Training + Experience = Results"; "hire that guy next door").</li>
+<li><span class="tag t-proposal">Proposal</span>New voice: warm, specific and credentialed. Numbers and named productions over adjectives. Teacher and leader first, performer too. Copy drafted by the AI from the CV, approved by Joe.</li>
+</ul>
+
+<h2 id="brand">6. Brand and visual direction</h2>
+<p><span class="tag t-said">Said</span>Phase: refine the <strong>design language</strong> until we like it, then build the real site. Samples stay bare-bones (first screen, one section, a legend); they are not the site. (2026-11-29)</p>
+<p><span class="tag t-said">Said</span><strong>Option C (Editorial) is the direction.</strong> <a href="../../design-options/option-c-editorial.html">Open the Option C sample (v3)</a>. Earlier versions are in <code>docs/design-options/_old/</code>. (2026-11-29)</p>
+
+<h3>How we present Joe</h3>
+<p><span class="tag t-proposal">Proposal</span>A steady, warm director and teacher whom a hiring board and parents trust with young people and a program. Confident, not loud: the record does the talking (named productions, years, real numbers), and the look stays calm so the photography and facts lead. <span class="tag t-said">Said</span>Strong saturated color reads "abrasive and aggressive" and is wrong for him.</p>
+
+<h3>What we like in option C</h3>
+<ul>
+<li><span class="tag t-said">Said</span>Dark look. (2026-11-29)</li>
+<li><span class="tag t-said">Said</span>Stay close to the five reference sites: neutral, photo-led, editorial. Indigo and hot-pink "stage gel" colors were rejected as ugly and off-reference. (2026-11-29)</li>
+<li><span class="tag t-said">Said</span>Lead with the <a href="../../source/current-site/images/1685559002082_Joe_Flowers_Commerical2reszie.jpg">first headshot from the original homepage</a>, the 2054 × 2054 photo. <span class="tag t-proposal">Proposal</span>The black-and-white portrait in the Option C mockup is a candidate for the second slide.</li>
+<li><span class="tag t-said">Said</span>Add a splash of accent color, starting from the red of the original site. <span class="tag t-source">Source</span>Old site CSS: <code>#e1483d</code> (its most-used accent). <span class="tag t-said">Said</span>At full strength that red was too aggressive.</li>
+<li><span class="tag t-proposal">Proposal</span><strong>Muted curtain red <code>#c0625a</code></strong> softens the original site’s red. It appears in the short rule above the roles, link arrows, hover borders, focus rings, text selection and header link hovers. The red measures 4.8:1 on the page background. Card labels stay white and gain an underline on hover.</li>
+<li><span class="tag t-proposal">Proposal</span>Buttons are warm-stone pills with dark text; hover turns them outlined with a red edge.</li>
+<li><span class="tag t-proposal">Proposal</span>Structure borrowed from the references: slim news bar for timely wins (Sowa, Lopresti); giant stacked uppercase name with roles beneath (Sowa); "Get in touch" pill always in the header (Sowa); credential badges right under the hero (reference doc); "Choose a path" cards for Directing / Teaching / Acting (Gregg Martin, Lopresti).</li>
+</ul>
+
+<h3>Palette</h3>
+<div class="grid">
+<div class="swatch" style="background:#0a0a0a;color:#f2f1ee">black #0a0a0a</div>
+<div class="swatch" style="background:#161616;color:#f2f1ee">card #161616</div>
+<div class="swatch" style="background:#f2f1ee;color:#0a0a0a">text #f2f1ee</div>
+<div class="swatch" style="background:#a3a29d;color:#0a0a0a">muted #a3a29d</div>
+<div class="swatch" style="background:#dcd7cc;color:#1b1a17">stone #dcd7cc</div>
+<div class="swatch" style="background:#c0625a;color:#0a0a0a">curtain red #c0625a</div>
+</div>
+
+<h3>Type</h3>
+<ul>
+<li><span class="tag t-proposal">Proposal</span>Headings: <strong>Bricolage Grotesque</strong> ExtraBold, uppercase, tight tracking (a heavy grotesk like Sowa's).</li>
+<li><span class="tag t-proposal">Proposal</span>Text: <strong>Figtree</strong>, 17px, 1.65 line height. Nav in small uppercase.</li>
+</ul>
+
+<h3>Still to refine</h3>
+<ul>
+<li><span class="tag t-open">Open</span>Is the red now enough of a "splash", or should it carry one more element (for example the news bar)?</li>
+<li><span class="tag t-open">Open</span>Joe's own reaction to the direction.</li>
+</ul>
+<p class="meta">Options A (Cinematic: Girard, Martin) and B (Portrait: Lopresti, Kanagawa) remain in <code>docs/design-options/</code> for comparison.</p>
+
+<h2 id="samples">7. Existing material (old site)</h2>
+<p>39 images, two reels, one actor résumé PDF, coaching page copy. See <code>docs/source/current-site/</code>. Not yet reviewed image by image.</p>
+<p><span class="tag t-source">Source</span>Coaching page: students accepted to NY Conservatory for Dramatic Arts, Columbia College Chicago, UCLA, Pepperdine, AMDA, Berklee, University of Arizona, ASU.</p>
+<p><span class="tag t-source">Source</span>Training: MFA Acting, Illinois State; BA Theatre (acting), ASU, cum laude; SAFD stage combat; SAG-AFTRA Financial Core; Leighton Agency (480) 704-8800.</p>
+<p><span class="tag t-source">Source</span>Claims on the old Bio page: 30+ commercials and industrials, 17 films, 50+ stage performances. Résumé lists Childsplay, Illinois Shakespeare Festival, Stray Cat, Theater Works, Arizona Jewish Theatre Company.</p>
+
+<h2 id="motion">8. Motion and interaction</h2>
+<ul>
+<li><span class="tag t-said">Said</span>Crossfade slowly between hero portraits, with the original first headshot on load.</li>
+<li><span class="tag t-proposal">Proposal</span>Hold each portrait for about eight seconds and put pause and manual controls immediately below the hero.</li>
+<li><span class="tag t-said">Said</span>Visitors advance the production carousel and open each show's gallery in place. Production entries have a title and photos.</li>
+<li><span class="tag t-proposal">Proposal</span>Use a short fade between gallery photos and respect reduced motion. Keep text available immediately and give images descriptive alt text.</li>
+</ul>
+
+<h2 id="home">9. Home page, section by section</h2>
+<div class="scroll"><table>
+<tr><th>Section</th><th>Content</th><th>Treatment</th></tr>
+<tr><td>Hero</td><td><span class="tag t-said">Said</span>Name, roles and portraits</td><td>Original first portrait leads, followed by a slow crossfade. Portrait controls sit below the hero.</td></tr>
+<tr><td>About</td><td><span class="tag t-said">Said</span>“Just your average Joe next door” and a short bio focused on directing and teaching</td><td>Compact, CV-backed credentials with the bio.</td></tr>
+<tr><td>Directing</td><td><span class="tag t-said">Said</span>Featured productions, each with a title and photos</td><td><a href="../../design-options/directing-layout-comparison.html">Option A</a>, the wide carousel, opens an in-place photo gallery for each show.</td></tr>
+</table></div>
+
+<h2 id="pages">10. Other pages</h2>
+<div class="scroll"><table>
+<tr><th>Page</th><th>Sections</th><th>Rank</th></tr>
+<tr><td>Directing</td><td><span class="tag t-said">Said</span>Original directing material plus production galleries including Chicago and Hadestown.</td><td>Primary</td></tr>
+<tr><td>Teaching</td><td><span class="tag t-said">Said</span>School and college teaching, selected production photos, and the original private coaching content.</td><td>Primary</td></tr>
+<tr><td>Headshots, On Set, Commercial Reel, Theatrical Reel, Résumé</td><td><span class="tag t-said">Said</span>Keep the existing standalone pages and their content.</td><td>Secondary</td></tr>
+<tr><td>Bio/Contact</td><td><span class="tag t-said">Said</span>Preserve the original full bio and public contact information.</td><td>Header and footer</td></tr>
+</table></div>
+
+<h2 id="refs">11. Reference sites</h2>
+<p><span class="tag t-said">Said</span>Joe likes these five sites (list from the "Website update inspiration and focus" Google Doc). <span class="tag t-open">Open</span>His own words on what he likes about each. The notes below are the AI's reading of the screenshots; the doc's descriptions are <span class="tag t-proposal">Proposal</span>. Captured with REA (Chromium) at 1440×900 and 390×844; files in <code>docs/source/references/</code>. Mobile and desktop are equal priority <span class="tag t-said">Said</span>.</p>
+<div class="grid">
+<div class="card"><h3><a href="https://www.davidmgirard.com/">David M. Girard</a></h3>
+<img src="../../source/references/davidmgirard-desktop.png" alt="Girard desktop: dark full-bleed portrait, name, ACTOR. DIRECTOR. EDUCATOR., three download buttons" style="width:100%;border-radius:4px"><img src="../../source/references/davidmgirard-mobile.png" alt="Girard mobile: portrait with stacked download buttons" style="width:40%;border-radius:4px;margin-top:.5rem">
+<p><strong>Closest fit.</strong> Same job (Artistic Director + adjunct professor). Three download buttons on the first screen: Headshot/Resume, Directing Resume, Academic CV. Org logo as credential. Mobile stacks cleanly.</p></div>
+<div class="card"><h3><a href="https://laurensowa.com/">Lauren Sowa</a></h3>
+<img src="../../source/references/laurensowa-desktop.png" alt="Sowa desktop: dismissible announcement bar, huge condensed name over a stage still" style="width:100%;border-radius:4px"><img src="../../source/references/laurensowa-mobile.png" alt="Sowa mobile: name set large over a still" style="width:40%;border-radius:4px;margin-top:.5rem">
+<p>Huge name type over a production still; "Actor / Filmmaker / Educator" stacked; dismissible news bar; "Get in touch" always in nav; "as seen on" strip; lane cards. Mobile holds up well.</p></div>
+<div class="card"><h3><a href="https://www.hirokanagawa.com/">Hiro Kanagawa</a></h3>
+<img src="../../source/references/hirokanagawa-desktop.png" alt="Kanagawa desktop: black and white portrait hero, thin type" style="width:100%;border-radius:4px"><img src="../../source/references/hirokanagawa-mobile.png" alt="Kanagawa mobile: portrait cropped to half a face" style="width:40%;border-radius:4px;margin-top:.5rem">
+<p>Strong B&amp;W portrait; résumés split by discipline (Screen / Stage / Writing); reel with titled clips. <strong>Caution:</strong> on phone the portrait crops off his face and body text is small.</p></div>
+<div class="card"><h3><a href="https://www.ugregg.com/">Gregg Martin</a></h3>
+<img src="../../source/references/ugregg-desktop.png" alt="Martin desktop: full-bleed dark film still, bold blue name, Scroll down cue" style="width:100%;border-radius:4px"><img src="../../source/references/ugregg-mobile.png" alt="Martin mobile: dark still, name, scroll cue" style="width:40%;border-radius:4px;margin-top:.5rem">
+<p>Cinematic full-bleed opening, bold name, "Menu" pill, scroll cue, wavy section edge. Most dramatic; also most dependent on a great still. Phone view is dark and the faces are cropped away.</p></div>
+<div class="card"><h3><a href="https://tonylopresti.com/">Tony Lopresti</a></h3>
+<img src="../../source/references/tonylopresti-desktop.png" alt="Lopresti desktop: split hero, portrait left, serif name and three role links right, gold Get Updates button" style="width:100%;border-radius:4px"><img src="../../source/references/tonylopresti-mobile.png" alt="Lopresti mobile: portrait above name and role links" style="width:40%;border-radius:4px;margin-top:.5rem">
+<p>Split hero (photo | serif name + three role links); news bar; one gold call-to-action; featured series cards; critic quotes as credibility. Mobile reflows photo-then-text.</p></div>
+</div>
+<h3>What this tells us <span class="tag t-proposal">Proposal</span></h3>
+<ul>
+<li><strong>One strong portrait or production still</strong> owns the first screen (5 of 5). Needs separate crops for phone and desktop; two reference sites lose the face on mobile.</li>
+<li><strong>Name, then a role line</strong> ("Actor / Director / Educator") (4 of 5). For Joe, order it Director · Educator · Actor.</li>
+<li><strong>Documents by audience:</strong> Girard's three buttons map to Joe's Directing résumé, Academic CV, and Acting résumé/headshot. Needs those PDFs.</li>
+<li><strong>Slim dismissible news bar</strong> (Sowa, Lopresti) for timely items, such as a current production.</li>
+<li><strong>Contact always visible:</strong> "Get in touch" (Sowa) or one accent button (Lopresti).</li>
+<li><strong>Credibility on screen two:</strong> logos, "as seen on", critic quotes, union and training badges.</li>
+<li><strong>Plain nav, hamburger on phones</strong> in all five; none hide content behind motion.</li>
+</ul>
+<p><span class="tag t-said">Said</span>Dark. Direction chosen: option C, built on Sowa, Martin and Lopresti (section 6).</p>
+
+<h2 id="gather">12. Still to gather</h2>
+<p>Full list with order: <code>docs/still-to-gather.md</code>. Top items: full CV; work since the old site; home-page opening words; directing photos/video; current reels and headshots; bio; teaching statement; testimonials; updated résumé; brand; contact inbox; hosting/DNS.</p>
+</main>
+</body>
+</html>

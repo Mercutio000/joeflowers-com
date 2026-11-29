@@ -1,0 +1,103 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import PhotoGrid from "../components/PhotoGrid.astro";
+import Reel from "../components/Reel.astro";
+import PageBanner from "../components/PageBanner.astro";
+import Representation from "../components/Representation.astro";
+import { headshots, onSet, reels, resumePdf } from "../content/legacy";
+const { commercial, theatrical } = reels;
+---
+<SiteLayout title="Acting" description="Joe Flowers: SAG-AFTRA actor and talent of Leighton Agency. Reels, headshots and on-set photos.">
+  <PageBanner
+    title="Acting"
+    lede="Stage, film and commercial work since 1996. Talent of Leighton Agency since 1997."
+    image="/media/original/9bec8df9-5c1c_Tenet_Health.jpg"
+    alt="Joe Flowers seated in front of a green screen on a commercial set, surrounded by cameras and lights"
+    focus="55% 50%"
+    muted
+  >
+    <div class="actions">
+      <a class="pill" href="#reels">Watch the reels</a>
+      <a class="text-link" href="tel:+14807048800">Book through Leighton Agency</a>
+    </div>
+  </PageBanner>
+  <div class="wrap">
+    <div class="acting-rep"><Representation booking /></div>
+
+    <section class="section" id="reels" aria-labelledby="reels-title">
+      <div class="section-head"><h2 id="reels-title">Reels</h2></div>
+      <div class="reels">
+        {[{ id: "commercial", reel: commercial }, { id: "theatrical", reel: theatrical }].map(({ id, reel }) => (
+          <section id={id} class="reel-block" aria-labelledby={`${id}-title`}>
+            <Reel {...reel} />
+            <h3 id={`${id}-title`}>{reel.title}</h3>
+            <p class="reel-tagline">{reel.tagline}</p>
+            <p class="reel-video-title">{reel.videoTitle}</p>
+          </section>
+        ))}
+      </div>
+    </section>
+
+    <section class="section" id="headshots" aria-labelledby="headshots-title">
+      <div class="section-head"><h2 id="headshots-title">Headshots</h2></div>
+      <blockquote class="casting-quote">
+        <p>Looking to cast an all-American dad?<br />A friendly IT tech?<br />The slightly-quirky salesman?</p>
+        <p>You’ve come to the right place.</p>
+      </blockquote>
+      <ul class="headshots">
+        {headshots.map(({ src, alt }) => <li><a href={src}><img src={src} alt={alt} loading="lazy" data-reveal /></a></li>)}
+      </ul>
+    </section>
+
+    <section class="section" id="on-set" aria-labelledby="onset-title">
+      <div class="section-head"><h2 id="onset-title">On set</h2><p>Film, television and commercial work.</p></div>
+      <PhotoGrid photos={onSet} />
+    </section>
+
+    <section class="section split" id="casting" aria-labelledby="casting-title">
+      <div>
+        <h2 id="casting-title">Training + Experience = Results</h2>
+        <ul class="facts casting-facts">
+          <li><strong>40+ commercial campaigns</strong><span>National and regional</span></li>
+          <li><strong>15+ independent films</strong><span>Plus National Geographic’s American Blackout</span></li>
+          <li><strong>50+ stage credits</strong><span>Regional and professional theatre</span></li>
+        </ul>
+      </div>
+      <div>
+        <p>When you're on set, you want talent that can produce results. You want an actor who comes prepared and is relaxed and impulsive. You want someone who understands the <em>intricacies</em> of a commercial or film set and knows <em>exactly</em> what his job is. You want an actor who is there to help make the shoot the best it can be.</p>
+        <p>My nearly thirty years of trained experience on film and on stage allow me to produce an honest, instinctive performance that delivers the message. My experience with film editing and production allows me to produce multiple takes with subtle variations in performance that are easily editable in post.</p>
+        <p>Don't just hire another pretty face - hire that guy next door for the results you want.</p>
+        <h3 class="credits-title">Selected credits</h3>
+        <ul class="plain-list credits">
+          <li><span>Stage</span><span>Illinois Shakespeare Festival (Hamlet, Macbeth, Caska), Childsplay, Arizona Jewish Theatre Company, The Shakespeare Theatre (AZ), Theater Works</span></li>
+          <li><span>Film</span><span>American Blackout (National Geographic), A Stray, The Nephila, Lost Mail; Best Actor, Almost Famous Film Festival</span></li>
+          <li><span>Commercial</span><span>Toyota, Honda, Adobe, Doritos, PetSmart, Banner Health, Discount Tire, Ace Hardware; Window World spokesperson, 3 years and 23 spots</span></li>
+          <li><span>Corporate</span><span>Teaching artist for Google; industrials for Wells Fargo, BMW and Pearson Education</span></li>
+        </ul>
+        <div class="actions">
+          <a class="pill" href={resumePdf}>Download acting résumé</a>
+          <span class="muted">Booking: talent of Leighton Agency, <a href="tel:+14807048800">(480) 704-8800</a></span>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+<style>
+  .acting-rep { margin: calc(-1 * clamp(1rem, 3vw, 2rem)) 0 var(--section); padding: 1.5rem clamp(1.25rem, 3vw, 2rem); background: var(--panel); border: 1px solid var(--line); border-top: 2px solid var(--red); }
+  .reels { display: grid; gap: clamp(2rem, 4vw, 3rem); }
+  @media (min-width: 960px) { .reels { grid-template-columns: 1fr 1fr; } }
+  .reel-block { scroll-margin-top: 6rem; }
+  .reel-block h3 { margin: 1rem 0 .3rem; }
+  .reel-tagline { margin: 0; letter-spacing: .02em; }
+  .reel-video-title { margin: .15rem 0 0; color: var(--muted); font-size: .92rem; }
+  .casting-quote { margin: 0 0 clamp(1.6rem, 4vw, 2.4rem); padding: 0; max-width: 40rem; font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.5; }
+  .casting-quote p:last-child { color: var(--muted); }
+  .headshots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.75rem, 2vw, 1.25rem); }
+  .headshots li { margin: 0; }
+  .headshots img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; transition: opacity .25s ease; }
+  .headshots a:hover img { opacity: .85; }
+  .casting-facts { margin-top: 1.5rem; }
+  .credits-title { margin-top: 2rem; }
+  .credits li span:first-child { font-weight: 600; min-width: 6rem; }
+  .credits li span:last-child { flex: 1 1 18rem; }
+</style>
