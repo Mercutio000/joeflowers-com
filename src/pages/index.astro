@@ -10,7 +10,7 @@ import { featured, productions } from "../content/productions";
     <img class="hero-photo" src="/media/joe-hero.jpg" width="1800" height="2300" alt="Joe Flowers smiling in a red plaid shirt" fetchpriority="high" />
     <div class="wrap hero-copy">
       <h1 id="hero-title">Joe<br />Flowers</h1>
-      <p class="roles">Stage Director · Arts Educator · Actor</p>
+      <p class="roles"><span>Stage Director ·</span> <span>Arts Educator ·</span> <span>Actor</span></p>
       <p class="hero-lede">Nineteen seasons leading young artists at North Valley Arts Academies, twenty years teaching acting, and more than fifty-five productions directed.</p>
       <div class="actions">
         <a class="pill" href="/directing">See the productions</a>
@@ -76,6 +76,7 @@ import { featured, productions } from "../content/productions";
   .hero-copy { position: relative; align-self: center; justify-self: stretch; padding-block: clamp(3rem, 8vw, 6rem); }
   .hero h1 { font-size: clamp(3.6rem, 9vw, 6rem); margin-bottom: .35em; }
   .roles { margin: 0 0 1.4rem; font-size: .9rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .roles span { white-space: nowrap; }
   .roles::before { content: ""; display: block; width: 2.5rem; height: 3px; margin-bottom: 1rem; background: var(--red); }
   .hero-lede { max-width: 34ch; font-size: clamp(1.05rem, 1.6vw, 1.2rem); line-height: 1.55; color: #d6d3cc; }
   .home-facts { margin-block: clamp(2.5rem, 6vw, 4rem) 0; }
@@ -83,7 +84,7 @@ import { featured, productions } from "../content/productions";
   .logo-fact strong { display: flex; align-items: center; height: 1.6rem; }
   .logo-fact img { height: 1.15rem; width: auto; filter: brightness(0) invert(1); }
   .leighton-mark { display: inline-grid; color: var(--text); font: 800 1.15rem/.85 var(--display); letter-spacing: -.03em; text-transform: uppercase; }
-  .leighton-mark small { font: 700 .5rem/1.5 Figtree, sans-serif; letter-spacing: .42em; color: var(--muted); }
+  .leighton-mark small { font: 700 .66rem/1.4 Figtree, sans-serif; letter-spacing: .42em; color: var(--muted); }
   .paths { display: grid; gap: 0; border-top: 1px solid var(--line); margin-top: clamp(2rem, 5vw, 3.5rem); }
   .path { display: grid; gap: .4rem 3rem; padding: clamp(1.4rem, 3vw, 2.25rem) 0; border-bottom: 1px solid var(--line); text-decoration: none; }
   .path-label { font: 800 clamp(1.9rem, 4.5vw, 3.2rem)/1 var(--display); letter-spacing: -.04em; text-transform: uppercase; transition: color .2s ease; }
