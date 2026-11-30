@@ -20,3 +20,4 @@ docs/design-options/_old/
 .impeccable/review/
 .impeccable/mocks/
 .impeccable/critique/
+.impeccable/hook.cache.json
