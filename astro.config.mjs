@@ -6,4 +6,11 @@ export default defineConfig({
   server: {
     allowedHosts: ["project-inquiry-4321-d48e3699fff68bcf.v0.build"],
   },
+  vite: {
+    server: {
+      cors: {
+        origin: "https://project-inquiry-4321-d48e3699fff68bcf.v0.build",
+      },
+    },
+  },
 });
