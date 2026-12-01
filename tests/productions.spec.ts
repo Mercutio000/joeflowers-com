@@ -48,6 +48,36 @@ test("a production opens as a photo grid, and a photo opens full screen", async 
   await expect(hadestown).toBeFocused();
 });
 
+test("clicking outside the gallery closes it, like the photo viewer, but dragging out of it does not", async ({ page }) => {
+  await page.goto("/directing");
+  const hadestown = page.getByRole("link", { name: /^Hadestown 2024\b/ });
+  const gallery = page.getByRole("dialog", { name: "Hadestown" });
+
+  await hadestown.click();
+  await expect(gallery).toBeVisible();
+  await gallery.getByRole("heading", { name: "Hadestown" }).click();
+  await expect(gallery).toBeVisible();
+
+  const heading = await gallery.getByRole("heading", { name: "Hadestown" }).boundingBox();
+  await page.mouse.move(heading!.x + 4, heading!.y + 4);
+  await page.mouse.down();
+  await page.mouse.move(3, 3);
+  await page.mouse.up();
+  await expect(gallery).toBeVisible();
+
+  await page.mouse.click(3, 3);
+  await expect(gallery).toBeHidden();
+  await expect(hadestown).toBeFocused();
+
+  await hadestown.click();
+  await gallery.getByRole("button", { name: "View photo 1 of 39" }).click();
+  const viewer = page.getByRole("dialog", { name: "Photo" });
+  await expect(viewer).toBeVisible();
+  await page.mouse.click(3, 3);
+  await expect(viewer).toBeHidden();
+  await expect(gallery).toBeVisible();
+});
+
 test("the homepage features three productions that open their galleries", async ({ page }) => {
   await page.goto("/");
   const cards = page.getByRole("region", { name: "Recent productions" }).getByRole("link");
