@@ -147,6 +147,10 @@ const data = JSON.stringify(productions).replace(/</g, "\\u003c");
     }
 
     dialog.querySelector("[data-close-gallery]")!.addEventListener("click", () => dialog.close());
+    // Only a press that starts and ends on the backdrop closes the gallery, so dragging a text selection out of it does not.
+    let pressedOnBackdrop = false;
+    dialog.addEventListener("pointerdown", (event) => { pressedOnBackdrop = event.target === dialog; });
+    dialog.addEventListener("click", (event) => { if (pressedOnBackdrop && event.target === dialog) dialog.close(); });
     lightbox.querySelector("[data-close-photo]")!.addEventListener("click", () => lightbox.close());
     lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
     for (const button of lightbox.querySelectorAll<HTMLButtonElement>("[data-gallery-step]")) {
