@@ -6,10 +6,16 @@ import "../styles/site.css";
 interface Props {
   title: string;
   description?: string;
+  noindex?: boolean;
 }
 
-const { title, description = "Joe Flowers is a theatre director, educator, and actor in Phoenix, Arizona." } = Astro.props;
+const { title, description = "Joe Flowers is a theatre director, educator, and actor in Phoenix, Arizona.", noindex = false } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, "");
+const site = Astro.site ?? new URL("https://joeflowers.com");
+const pageTitle = title === "Joe Flowers" ? title : `${title} | Joe Flowers`;
+const canonical = new URL(current === "" ? "/" : `${current}/`, site).href;
+const shareImage = new URL("/media/banners/directing.jpg", site).href;
+const shareImageAlt = "Hadestown at North Valley Arts Academies, directed by Joe Flowers";
 ---
 <!doctype html>
 <html lang="en">
@@ -20,7 +26,26 @@ const current = Astro.url.pathname.replace(/\/$/, "");
     <meta name="theme-color" content="#0a0a0a" />
     <link rel="icon" href="/favicon.ico" />
     <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <title>{title === "Joe Flowers" ? title : `${title} | Joe Flowers`}</title>
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <title>{pageTitle}</title>
+    {noindex ? (
+      <meta name="robots" content="noindex" />
+    ) : (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Joe Flowers" />
+        <meta property="og:locale" content="en_US" />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
+        <meta property="og:image" content={shareImage} />
+        <meta property="og:image:width" content="2000" />
+        <meta property="og:image:height" content="1429" />
+        <meta property="og:image:alt" content={shareImageAlt} />
+        <meta name="twitter:card" content="summary_large_image" />
+      </>
+    )}
     <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>

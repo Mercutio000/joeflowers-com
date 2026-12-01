@@ -5,6 +5,7 @@ import Reel from "../components/Reel.astro";
 import PageBanner from "../components/PageBanner.astro";
 import Representation from "../components/Representation.astro";
 import { headshots, onSet, reels, resumePdf } from "../content/legacy";
+import PlayTitleText from "../components/PlayTitleText.astro";
 const { commercial, theatrical } = reels;
 ---
 <SiteLayout title="Acting" description="Joe Flowers: SAG-AFTRA actor and talent of Leighton Agency. Reels, headshots and on-set photos.">
@@ -32,7 +33,6 @@ const { commercial, theatrical } = reels;
             <Reel {...reel} />
             <h3 id={`${id}-title`}>{reel.title}</h3>
             <p class="reel-tagline">{reel.tagline}</p>
-            <p class="reel-video-title">{reel.videoTitle}</p>
           </section>
         ))}
       </div>
@@ -69,7 +69,7 @@ const { commercial, theatrical } = reels;
         <p>Don't just hire another pretty face - hire that guy next door for the results you want.</p>
         <h3 class="credits-title">Selected credits</h3>
         <ul class="plain-list credits">
-          <li><span>Stage</span><span>Illinois Shakespeare Festival (Hamlet, Macbeth, Caska), Childsplay, Arizona Jewish Theatre Company, The Shakespeare Theatre (AZ), Theater Works</span></li>
+          <li><span>Stage</span><span><PlayTitleText text="Illinois Shakespeare Festival (Hamlet, Macbeth, Caska), Childsplay, Arizona Jewish Theatre Company, The Shakespeare Theatre (AZ), Theater Works" /></span></li>
           <li><span>Film</span><span>American Blackout (National Geographic), A Stray, The Nephila, Lost Mail; Best Actor, Almost Famous Film Festival</span></li>
           <li><span>Commercial</span><span>Toyota, Honda, Adobe, Doritos, PetSmart, Banner Health, Discount Tire, Ace Hardware; Window World spokesperson, 3 years and 23 spots</span></li>
           <li><span>Corporate</span><span>Teaching artist for Google; industrials for Wells Fargo, BMW and Pearson Education</span></li>
@@ -89,7 +89,6 @@ const { commercial, theatrical } = reels;
   .reel-block { scroll-margin-top: 6rem; }
   .reel-block h3 { margin: 1rem 0 .3rem; }
   .reel-tagline { margin: 0; letter-spacing: .02em; }
-  .reel-video-title { margin: .15rem 0 0; color: var(--muted); font-size: .92rem; }
   .casting-quote { margin: 0 0 clamp(1.6rem, 4vw, 2.4rem); padding: 0; max-width: 40rem; font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.5; }
   .casting-quote p:last-child { color: var(--muted); }
   .headshots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.75rem, 2vw, 1.25rem); }

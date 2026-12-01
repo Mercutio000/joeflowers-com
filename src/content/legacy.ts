@@ -1,7 +1,13 @@
-export type LegacyPhoto = { src: string; alt: string; caption?: string };
+import photoSizes from "./photo-sizes.json";
+
+export type LegacyPhoto = { src: string; alt: string; caption?: string; width?: number; height?: number };
+
+/** Pixel sizes of public/media/original, so images reserve their space before they load. */
+const sizes: Record<string, number[]> = photoSizes;
 
 function photo(file: string, alt: string, caption?: string): LegacyPhoto {
-  return { src: `/media/original/${encodeURIComponent(file)}`, alt, caption };
+  const [width, height] = sizes[file] ?? [];
+  return { src: `/media/original/${encodeURIComponent(file)}`, alt, caption, width, height };
 }
 
 export const headshots = [
@@ -71,7 +77,6 @@ export const reels = {
   commercial: {
     title: "Commercial Reel",
     tagline: "Approachable - Friendly - Quirky - Fun",
-    videoTitle: "Joe Flowers demo reel Leighton Agency",
     videoId: "pVpvLjQslgM",
     sourceUrl: "https://www.youtube.com/watch?v=pVpvLjQslgM",
     poster: { src: "/media/reels/commercial.jpg", alt: "Leighton Agency title card for Joe Flowers’s commercial reel" },
@@ -79,7 +84,6 @@ export const reels = {
   theatrical: {
     title: "Theatrical Reel",
     tagline: "Natural - Focused - Genuine - Real",
-    videoTitle: "Joe Flowers Theatrical Reel",
     videoId: "6WB_n-FWZKY",
     sourceUrl: "https://youtu.be/6WB_n-FWZKY",
     poster: photo("1485734343034_image-asset.jpeg", "Film still of Joe Flowers resting his chin on his hand"),

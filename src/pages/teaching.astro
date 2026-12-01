@@ -38,7 +38,7 @@ const schools = ["USC School of Cinematic Arts", "UCLA", "Cornell", "Columbia Co
       <li><strong>Teacher of the Year</strong><span>Arizona Thespians, 2022</span></li>
       <li><strong>Director of Theatre</strong><span>North Valley Arts Academies, since 2007</span></li>
       <li><strong>College faculty</strong><span>Paradise Valley CC, Scottsdale CC, Illinois State</span></li>
-      <li><strong>60+ young artists</strong><span>Ten summers with Free Arts of Arizona</span></li>
+      <li><a class="fact-link" href="https://arthealsaz.org/" target="_blank" rel="noopener noreferrer"><strong>Trauma Informed Teaching</strong><span>Ten summers with Free Arts of Arizona</span></a></li>
     </ul>
 
     <section class="section academy" aria-labelledby="academy-title">
@@ -84,7 +84,7 @@ const schools = ["USC School of Cinematic Arts", "UCLA", "Cornell", "Columbia Co
       <p class="statement-text">Ten summers, ten original plays written from the true stories of young people in shelters, foster care and treatment programs.</p>
       <p class="muted">Joe led trauma-informed rehearsals for more than sixty young artists, with a team of dance, music, vocal and visual teaching artists, and brought each story to a public stage.</p>
       </div>
-      <figure class="photo-slot" aria-label="Photo coming soon"><span>Free Arts photo<br />coming soon</span></figure>
+      <figure class="photo-slot"><img src="/media/free-arts-stage.jpg" alt="Free Arts of Arizona youth performers behind turquoise draping onstage, beneath a painted circular backdrop" width="1600" height="1184" loading="lazy" decoding="async" /></figure>
     </div>
   </section>
 
@@ -111,6 +111,8 @@ const schools = ["USC School of Cinematic Arts", "UCLA", "Cornell", "Columbia Co
 </SiteLayout>
 <style>
   .kicker-line { color: var(--red); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .fact-link { display: block; color: inherit; text-decoration: none; }
+  .fact-link:hover strong { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: .18em; }
   .academy { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 5rem); align-items: center; }
   .collage { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; }
   .collage img { width: 100%; object-fit: cover; }
@@ -139,17 +141,18 @@ const schools = ["USC School of Cinematic Arts", "UCLA", "Cornell", "Columbia Co
   .statement .muted { max-width: 52ch; }
   .statement-grid { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 5rem); align-items: center; }
   @media (min-width: 900px) { .statement-grid { grid-template-columns: 1.3fr 1fr; } }
-  /* Placeholder until the Free Arts photo arrives; swap for an <img> with the same aspect ratio. */
-  .photo-slot { display: grid; place-items: center; margin: 0; aspect-ratio: 4 / 5; max-height: 32rem; border: 1px dashed #5c5852; background: repeating-linear-gradient(135deg, #1d1c1a 0 14px, #181715 14px 28px); color: var(--muted); font-size: .85rem; font-weight: 700; letter-spacing: .1em; text-align: center; text-transform: uppercase; }
+  .photo-slot { margin: 0; aspect-ratio: 4 / 3; max-height: 32rem; overflow: hidden; }
+  .photo-slot img { display: block; width: 100%; height: 100%; object-fit: cover; }
 
-  .coaching { display: grid; gap: 3rem clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 6rem; }
+  .coaching { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem clamp(2.5rem, 6vw, 5rem); scroll-margin-top: 6rem; }
   @media (min-width: 900px) { .coaching { grid-template-columns: 1fr 1.2fr; } }
   .coaching .badges { margin-bottom: 1.5rem; }
   .note { color: var(--muted); font-size: .95rem; }
   .accepted-label { color: var(--muted); font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
   .school-wall { list-style: none; padding: 0; margin: 0 0 1.5rem; font: 800 clamp(1.4rem, 2.8vw, 2.1rem)/1.3 var(--display); letter-spacing: -.03em; text-wrap: pretty; }
-  .school-wall li { display: inline; margin: 0; white-space: nowrap; }
+  .school-wall li { display: inline-block; max-width: 100%; margin: 0; white-space: nowrap; }
+  @media (max-width: 24rem) { .school-wall li { white-space: normal; } }
   .school-wall li:not(:last-child)::after { content: "/"; margin: 0 .55rem; color: var(--red); font-weight: 400; }
-  .full-list summary { cursor: pointer; color: var(--muted); font-size: .9rem; }
+  .full-list summary { padding-block: .6rem; cursor: pointer; color: var(--muted); font-size: .9rem; }
   .full-list ul { margin-top: .75rem; color: var(--muted); font-size: .95rem; }
 </style>

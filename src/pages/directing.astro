@@ -3,6 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import ProductionShowcase from "../components/ProductionShowcase.astro";
 import PageBanner from "../components/PageBanner.astro";
 import { productions } from "../content/productions";
+import PlayTitleText from "../components/PlayTitleText.astro";
 
 const newestFirst = [...productions].sort((a, b) => b.year.localeCompare(a.year));
 
@@ -34,8 +35,8 @@ const otherWork = [
   ]},
   { group: "Community theatre and film", items: [
     ["The Gin Game", "Algonquin Theatre Company · AriZoni nominee, Best Director"],
-    ["The Drama", "Original TV pilot · Best TV Pilot at Moondance, Nevada and Kidz Filmz festivals"],
-    ["No Witnesses", "Short film, Rebel Films"],
+    ["“The Drama”", "Original TV pilot · Best TV Pilot at Moondance, Nevada and Kidz Filmz festivals"],
+    ["“No Witnesses”", "Short film, Rebel Films"],
     ["Fight direction", "The Witch (2026), Anon(ymous) (2019), Cabaret (2016)"],
   ]},
 ];
@@ -72,7 +73,7 @@ const otherWork = [
           <div>
             <h3>{group}</h3>
             <ul class="credits">
-              {items.map(([title, detail]) => <li><span class="credit-title">{title}</span><span class="credit-detail">{detail}</span></li>)}
+              {items.map(([title, detail]) => <li><span class="credit-title"><PlayTitleText text={title} /></span><span class="credit-detail"><PlayTitleText text={detail} /></span></li>)}
             </ul>
           </div>
         ))}

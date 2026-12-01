@@ -73,9 +73,36 @@ test("preserves the original casting copy, set captions and reel descriptions", 
     "POMI", "Tenet Healthcare", "Oklahoma State Lottery", "A Stray", "The Nephila", "Goodwill", "A Stray",
   ]);
   await expect(page.locator("#commercial")).toContainText("Approachable - Friendly - Quirky - Fun");
-  await expect(page.locator("#commercial")).toContainText("Joe Flowers demo reel Leighton Agency");
   await expect(page.locator("#theatrical")).toContainText("Natural - Focused - Genuine - Real");
-  await expect(page.locator("#theatrical")).toContainText("Joe Flowers Theatrical Reel");
+  await expect(page.locator(".reel-video-title")).toHaveCount(0);
+});
+
+test("pages declare a canonical URL and social tags; the 404 is noindex", async ({ page, request }) => {
+  for (const [route, canonical] of [["/", "https://joeflowers.com/"], ["/directing", "https://joeflowers.com/directing/"], ["/about", "https://joeflowers.com/about/"]] as const) {
+    await page.goto(route);
+    await expect(page.locator('link[rel="canonical"]'), route).toHaveAttribute("href", canonical);
+    await expect(page.locator('meta[property="og:url"]'), route).toHaveAttribute("content", canonical);
+    await expect(page.locator('meta[property="og:image"]'), route).toHaveAttribute("content", "https://joeflowers.com/media/banners/directing.jpg");
+    await expect(page.locator('meta[property="og:title"]'), route).toHaveAttribute("content", /Joe Flowers/);
+  }
+  const missing = await request.get("/this-page-does-not-exist");
+  expect(missing.status()).toBe(404);
+  expect(await missing.text()).toContain('name="robots" content="noindex"');
+});
+
+test("robots.txt points to a sitemap that lists the five main pages", async ({ request }) => {
+  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://joeflowers.com/sitemap.xml");
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const route of ["", "directing/", "teaching/", "acting/", "about/"]) expect(sitemap).toContain(`<loc>https://joeflowers.com/${route}</loc>`);
+});
+
+test("photo grids reserve image space so the page does not shift while loading", async ({ page }) => {
+  await page.goto("/acting");
+  const unsized = await page.locator("#on-set img").evaluateAll((images: HTMLImageElement[]) =>
+    images.filter((image) => !image.getAttribute("width") || !image.getAttribute("height")).map((image) => image.src));
+  expect(unsized).toEqual([]);
+  await page.goto("/teaching");
+  await expect(page.locator(".photo-slot img")).toHaveAttribute("src", "/media/free-arts-stage.jpg");
 });
 
 test("outside links, email links and PDFs open in a new tab; site links do not", async ({ page }) => {
