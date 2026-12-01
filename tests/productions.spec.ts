@@ -56,6 +56,34 @@ test("the homepage features three productions that open their galleries", async 
   await expect(page.getByRole("dialog")).toBeVisible();
 });
 
+test("stage and musical titles are italicized across the website", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator(".production-title em")).toHaveCount(3);
+  await expect(page.locator(".home-facts em")).toHaveText(["Hadestown"]);
+  await expect(page.locator(".path-copy em")).toHaveText(["Hadestown", "Come From Away"]);
+
+  await page.goto("/directing");
+  await expect(page.locator(".production-title em")).toHaveCount(SHOWS);
+  await expect(page.locator(".production-title:not(:has(em))")).toHaveCount(0);
+  const directingTitles = await page.locator(".credit-title em").allTextContents();
+  expect(directingTitles).toContain("Sub-Atomic");
+  expect(directingTitles).toContain("Squirrel Girl Goes to College");
+  const additionalTitles = await page.locator(".credit-detail em").allTextContents();
+  expect(additionalTitles).toContain("Cabaret");
+  await page.getByRole("link", { name: "Hadestown, open photo gallery" }).click();
+  const dialogTitle = page.locator(".production-dialog h2 em");
+  await expect(dialogTitle).toHaveText("Hadestown");
+  await expect(dialogTitle).toHaveCSS("font-style", "italic");
+
+  await page.goto("/about");
+  const awardTitles = await page.locator(".award em").allTextContents();
+  expect(awardTitles).toContain("The Comedy of Errors");
+  expect(awardTitles).toContain("Mister Roberts");
+
+  await page.goto("/acting");
+  await expect(page.locator(".credits em")).toHaveText(["Hamlet", "Macbeth"]);
+});
+
 test("a one-photo production opens without photo step controls", async ({ page }) => {
   await page.route("**/directing", async (route) => {
     const response = await route.fetch();

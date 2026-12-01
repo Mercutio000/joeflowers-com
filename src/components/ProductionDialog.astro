@@ -121,7 +121,9 @@ const data = JSON.stringify(productions).replace(/</g, "\\u003c");
         event.preventDefault();
         trigger = anchor;
         current = production;
-        title.textContent = production.title;
+        const titleEmphasis = document.createElement("em");
+        titleEmphasis.textContent = production.title;
+        title.replaceChildren(titleEmphasis);
         credit.textContent = [production.year, production.note, `${production.photos.length} photos`].filter(Boolean).join(" · ");
         photoCredit.textContent = production.photos[0].credit ?? "";
         grid.replaceChildren(...production.photos.map((photo, i) => {

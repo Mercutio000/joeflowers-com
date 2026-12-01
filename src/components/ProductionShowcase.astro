@@ -1,5 +1,6 @@
 ---
 import ProductionDialog from "./ProductionDialog.astro";
+import PlayTitleText from "./PlayTitleText.astro";
 import type { Production } from "../content/productions";
 
 interface Props {
@@ -21,7 +22,7 @@ const { productions, heading, intro, feature = false } = Astro.props;
       <article class="production">
         <a href={photos[0].src} data-production={id} aria-label={`${title}, open photo gallery`}>
           <img src={lead.src} alt={lead.alt} loading="lazy" decoding="async" data-reveal />
-          <span class="production-title">{title}</span>
+          <span class="production-title"><PlayTitleText text={title} /></span>
           <span class="production-year">{year}</span>
           <span class="production-meta">{note ? `${note} · ` : ""}{photos.length} photos</span>
         </a>

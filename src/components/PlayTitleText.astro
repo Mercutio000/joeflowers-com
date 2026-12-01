@@ -1,0 +1,71 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+const playTitles = [
+  "12 Angry Jurors",
+  "26 Pebbles",
+  "A Fair Affair",
+  "A Perfect Arrangement",
+  "All in the Timing",
+  "All My Sons",
+  "Anon(ymous)",
+  "Awesome 80’s Prom",
+  "Awesome 80's Prom",
+  "Bye Bye Birdie",
+  "Bus Stop",
+  "Cabaret",
+  "Chicago",
+  "Come From Away",
+  "Crazy for You",
+  "Crucible",
+  "Digital Life",
+  "Fools",
+  "Footloose",
+  "Frame 3:13",
+  "Grease",
+  "Guys and Dolls",
+  "Hadestown",
+  "Hamlet",
+  "High School Musical",
+  "Into the Woods",
+  "Ike, Ike, Nye, Nye, Nye",
+  "Lysistrata",
+  "Macbeth",
+  "Midsummer/Jersey",
+  "Mister Roberts",
+  "Much Ado About Nothing",
+  "Murder’s in the Heir",
+  "Out of the Frying Pan",
+  "Peter and the Starcatcher",
+  "Rumors",
+  "Spamalot",
+  "Stories from the Front",
+  "Sub-Atomic",
+  "Squirrel Girl Goes to College",
+  "The Addams Family",
+  "The Bitter Night of 1924",
+  "The Comedy of Errors",
+  "The Crucible",
+  "The Gin Game",
+  "The Laramie Project",
+  "The Odd Couple",
+  "The Open Meeting",
+  "The Problem",
+  "The Wedding Singer",
+  "The Witch",
+  "The Yellow Boat",
+  "The Zoo Story",
+  "Time",
+  "Up the Down Staircase",
+  "Urinetown",
+  "What I Did Last Summer",
+].sort((a, b) => b.length - a.length);
+const escapedTitles = playTitles.map((title) => title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+const titlePattern = new RegExp(`(${escapedTitles.join("|")})`, "g");
+const titleSet = new Set(playTitles);
+const parts = text.split(titlePattern);
+---
+{parts.map((part) => titleSet.has(part) ? <em>{part}</em> : part)}

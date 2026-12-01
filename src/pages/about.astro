@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import { headshots, resumePdf } from "../content/legacy";
+import PlayTitleText from "../components/PlayTitleText.astro";
 
 const awards = [
   ["2025–26", "Musical of the Year for Arizona, Hadestown", "ASU Gammage High School Musical Theater Awards"],
@@ -34,7 +35,7 @@ const awards = [
 
     <section class="section" aria-labelledby="awards-title">
       <div class="section-head"><h2 id="awards-title">Recognition</h2></div>
-      <ol class="awards">{awards.map(([year, title, from]) => <li><span class="year">{year}</span><span class="award">{title}</span><span class="from">{from}</span></li>)}</ol>
+      <ol class="awards">{awards.map(([year, title, from]) => <li><span class="year">{year}</span><span class="award"><PlayTitleText text={title} /></span><span class="from">{from}</span></li>)}</ol>
     </section>
 
     <section class="section split" aria-labelledby="training-title">

@@ -4,6 +4,7 @@ import ProductionShowcase from "../components/ProductionShowcase.astro";
 import LogoMarquee from "../components/LogoMarquee.astro";
 import { resumePdf } from "../content/legacy";
 import { featured, productions } from "../content/productions";
+import PlayTitleText from "../components/PlayTitleText.astro";
 ---
 <SiteLayout title="Joe Flowers">
   <section class="hero" aria-labelledby="hero-title">
@@ -22,7 +23,7 @@ import { featured, productions } from "../content/productions";
   <div class="wrap">
     <ul class="facts home-facts" aria-label="At a glance">
       <li><strong>Director of Theatre</strong><span>North Valley Arts Academies, since 2007</span></li>
-      <li><strong>Musical of the Year</strong><span>Hadestown, ASU Gammage Awards 2025–26</span></li>
+      <li><strong>Musical of the Year</strong><span><PlayTitleText text="Hadestown, ASU Gammage Awards 2025–26" /></span></li>
       <li><strong>Teacher of the Year</strong><span>Arizona Thespians, 2022</span></li>
       <li class="logo-fact"><strong><a href="https://www.leightonagency.com/" target="_blank" rel="noopener noreferrer"><span class="leighton-mark">Leighton<small>Agency</small></span><span class="visually-hidden">Leighton Agency</span></a></strong><span>Talent since 1997</span></li>
       <li class="logo-fact"><strong><img src="/media/logos/sag-aftra.svg" alt="SAG-AFTRA" width="150" height="28" /></strong><span>Member since 2000</span></li>
@@ -37,7 +38,7 @@ import { featured, productions } from "../content/productions";
       <h2 id="paths-title" class="visually-hidden">Joe’s work</h2>
       <a class="path" href="/directing">
         <span class="path-label">Directing</span>
-        <span class="path-copy">Shakespeare, Arthur Miller, comedic farces, and large-scale musicals with high school, college, and adult casts. The first public school in Arizona to produce Hadestown and Come From Away.</span>
+        <span class="path-copy"><PlayTitleText text="Shakespeare, Arthur Miller, comedic farces, and large-scale musicals with high school, college, and adult casts. The first public school in Arizona to produce Hadestown and Come From Away." /></span>
         <span class="path-more">{productions.length} production galleries</span>
       </a>
       <a class="path" href="/teaching">
