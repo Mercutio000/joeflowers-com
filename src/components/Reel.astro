@@ -36,7 +36,6 @@ const { title, videoId, sourceUrl, poster } = Astro.props;
       player.title = reel.dataset.title!;
       player.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(reel.dataset.reel!)}?autoplay=1`;
       player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
-      player.allowFullscreen = true;
       button.parentElement!.replaceChildren(player);
       player.focus();
     });

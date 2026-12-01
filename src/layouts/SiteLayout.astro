@@ -11,7 +11,7 @@ interface Props {
 
 const { title, description = "Joe Flowers is a theatre director, educator, and actor in Phoenix, Arizona.", noindex = false } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, "");
-const site = Astro.site ?? new URL("https://joeflowers.com");
+const site = Astro.site ?? new URL("https://www.joeflowers.com");
 const pageTitle = title === "Joe Flowers" ? title : `${title} | Joe Flowers`;
 const canonical = new URL(current === "" ? "/" : `${current}/`, site).href;
 const shareImage = new URL("/media/banners/directing.jpg", site).href;

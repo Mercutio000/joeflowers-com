@@ -29,6 +29,8 @@ test("the résumé downloads as a PDF from the homepage and About", async ({ pag
 });
 
 test("reels load on request only", async ({ page }) => {
+  const warnings: string[] = [];
+  page.on("console", (message) => { if (["warning", "error"].includes(message.type())) warnings.push(message.text()); });
   await page.goto("/acting");
   const youtube = page.getByRole("link", { name: "Watch on YouTube" });
   await expect(youtube.nth(0)).toHaveAttribute("href", /pVpvLjQslgM/);
@@ -37,6 +39,19 @@ test("reels load on request only", async ({ page }) => {
   await page.route("https://www.youtube-nocookie.com/**", (route) => route.fulfill({ body: "Test video" }));
   await page.getByRole("button", { name: "Play commercial reel" }).click();
   await expect(page.locator("iframe")).toHaveAttribute("src", /pVpvLjQslgM/);
+  expect(warnings).toEqual([]);
+});
+
+test("no page scrolls sideways at common phone, tablet and laptop widths", async ({ page, isMobile }) => {
+  test.skip(isMobile, "viewport widths are set explicitly");
+  for (const width of [320, 390, 768, 1180, 1240, 1280]) {
+    await page.setViewportSize({ width, height: 800 });
+    for (const route of ["/", "/directing", "/teaching", "/acting", "/about"]) {
+      await page.goto(route);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, `${route} at ${width}px`).toBeLessThanOrEqual(0);
+    }
+  }
 });
 
 test("old addresses forward to their new homes without JavaScript", async ({ browser, baseURL, request }) => {
@@ -78,11 +93,11 @@ test("preserves the original casting copy, set captions and reel descriptions", 
 });
 
 test("pages declare a canonical URL and social tags; the 404 is noindex", async ({ page, request }) => {
-  for (const [route, canonical] of [["/", "https://joeflowers.com/"], ["/directing", "https://joeflowers.com/directing/"], ["/about", "https://joeflowers.com/about/"]] as const) {
+  for (const [route, canonical] of [["/", "https://www.joeflowers.com/"], ["/directing", "https://www.joeflowers.com/directing/"], ["/about", "https://www.joeflowers.com/about/"]] as const) {
     await page.goto(route);
     await expect(page.locator('link[rel="canonical"]'), route).toHaveAttribute("href", canonical);
     await expect(page.locator('meta[property="og:url"]'), route).toHaveAttribute("content", canonical);
-    await expect(page.locator('meta[property="og:image"]'), route).toHaveAttribute("content", "https://joeflowers.com/media/banners/directing.jpg");
+    await expect(page.locator('meta[property="og:image"]'), route).toHaveAttribute("content", "https://www.joeflowers.com/media/banners/directing.jpg");
     await expect(page.locator('meta[property="og:title"]'), route).toHaveAttribute("content", /Joe Flowers/);
   }
   const missing = await request.get("/this-page-does-not-exist");
@@ -91,9 +106,9 @@ test("pages declare a canonical URL and social tags; the 404 is noindex", async 
 });
 
 test("robots.txt points to a sitemap that lists the five main pages", async ({ request }) => {
-  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://joeflowers.com/sitemap.xml");
+  expect(await (await request.get("/robots.txt")).text()).toContain("Sitemap: https://www.joeflowers.com/sitemap.xml");
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const route of ["", "directing/", "teaching/", "acting/", "about/"]) expect(sitemap).toContain(`<loc>https://joeflowers.com/${route}</loc>`);
+  for (const route of ["", "directing/", "teaching/", "acting/", "about/"]) expect(sitemap).toContain(`<loc>https://www.joeflowers.com/${route}</loc>`);
 });
 
 test("photo grids reserve image space so the page does not shift while loading", async ({ page }) => {
