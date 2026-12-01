@@ -7,9 +7,9 @@ interface Props {
 const { photos } = Astro.props;
 ---
 <div class="image-grid">
-  {photos.map(({ src, alt, caption, width, height }) => caption ? (
-    <figure><a href={src}><img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" data-reveal /></a><figcaption>{caption}</figcaption></figure>
+  {photos.map(({ src, alt, caption, width, height, srcSet, sizes }) => caption ? (
+    <figure><a href={src}><picture>{srcSet && <source srcset={srcSet} sizes={sizes} type="image/webp" />}<img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" data-reveal /></picture></a><figcaption>{caption}</figcaption></figure>
   ) : (
-    <a href={src}><img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" data-reveal /></a>
+    <a href={src}><picture>{srcSet && <source srcset={srcSet} sizes={sizes} type="image/webp" />}<img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" data-reveal /></picture></a>
   ))}
 </div>

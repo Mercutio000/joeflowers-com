@@ -1,0 +1,300 @@
+{
+  "original/1619537153692_IMG_7299ac.jpg": {
+    "sizes": "(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/headshot-jacket-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/headshot-jacket-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/headshot-jacket-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/1619536613707_IMG_6960ac.jpg": {
+    "sizes": "(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/headshot-plaid-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/headshot-plaid-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/headshot-plaid-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/1619628357908_IMG_7265a.jpeg": {
+    "sizes": "(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/headshot-blue-jacket-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/headshot-blue-jacket-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/headshot-blue-jacket-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/1485793602905_a_stray_shoot4.jpg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-stray-clapperboard-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-stray-clapperboard-640.webp",
+        "width": 640
+      }
+    ]
+  },
+  "original/1485734343034_image-asset.jpeg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-ruperts-ship-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-ruperts-ship-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/onset-ruperts-ship-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/1485734587109_image-asset.jpeg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-frankenstein-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-frankenstein-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/onset-frankenstein-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/1485734541437_image-asset.jpeg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-american-blackout-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-american-blackout-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/onset-american-blackout-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/1485734383206_image-asset.jpeg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-countdown-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-countdown-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/onset-countdown-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/1485734476869_image-asset.jpeg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-stray-cast-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-stray-cast-590.webp",
+        "width": 590
+      }
+    ]
+  },
+  "original/1485734632951_image-asset.jpeg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-lost-mail-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-lost-mail-604.webp",
+        "width": 604
+      }
+    ]
+  },
+  "original/796897ef-a350_IMG_20230430_144644424.jpg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-pomi-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-pomi-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/onset-pomi-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/9bec8df9-5c1c_Tenet_Health.jpg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-tenet-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-tenet-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/onset-tenet-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/8854c1f0-b02e_Oklahoma_Lottery.jpg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-oklahoma-lottery-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-oklahoma-lottery-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/onset-oklahoma-lottery-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/1485734809565_image-asset.jpeg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-nephila-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-nephila-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/onset-nephila-850.webp",
+        "width": 850
+      }
+    ]
+  },
+  "original/1485734719439_image-asset.jpeg": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-lost-mail-cast-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-lost-mail-cast-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/onset-lost-mail-cast-1200.webp",
+        "width": 1200
+      }
+    ]
+  },
+  "original/1485796930392_DVD_cover_rough.png": {
+    "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/onset-stray-dvd-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/onset-stray-dvd-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/onset-stray-dvd-854.webp",
+        "width": 854
+      }
+    ]
+  },
+  "acting-banner": {
+    "sizes": "100vw",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/acting-banner-640.webp",
+        "width": 640
+      },
+      {
+        "src": "/media/acting-responsive/acting-banner-960.webp",
+        "width": 960
+      },
+      {
+        "src": "/media/acting-responsive/acting-banner-1280.webp",
+        "width": 1280
+      },
+      {
+        "src": "/media/acting-responsive/acting-banner-1600.webp",
+        "width": 1600
+      }
+    ]
+  },
+  "reels/commercial.jpg": {
+    "sizes": "(min-width: 64rem) 62rem, calc(100vw - 2rem)",
+    "variants": [
+      {
+        "src": "/media/acting-responsive/commercial-reel-poster-480.webp",
+        "width": 480
+      },
+      {
+        "src": "/media/acting-responsive/commercial-reel-poster-800.webp",
+        "width": 800
+      },
+      {
+        "src": "/media/acting-responsive/commercial-reel-poster-1200.webp",
+        "width": 1200
+      }
+    ]
+  }
+}

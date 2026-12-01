@@ -1,13 +1,31 @@
 import photoSizes from "./photo-sizes.json";
+import actingImageVariants from "./acting-image-variants.json";
 
-export type LegacyPhoto = { src: string; alt: string; caption?: string; width?: number; height?: number };
+export type ResponsiveImageSet = { srcSet: string; sizes: string };
+export type LegacyPhoto = { src: string; alt: string; caption?: string; width?: number; height?: number } & Partial<ResponsiveImageSet>;
+
+type ResponsiveImageManifest = Record<string, { sizes: string; variants: Array<{ src: string; width: number }> }>;
+const responsiveImageManifest = actingImageVariants as ResponsiveImageManifest;
+
+export function responsiveImageSet(source: string): ResponsiveImageSet | undefined {
+  const entry = responsiveImageManifest[source];
+  if (!entry?.variants.length) return undefined;
+  return { srcSet: entry.variants.map(({ src, width }) => `${src} ${width}w`).join(", "), sizes: entry.sizes };
+}
 
 /** Pixel sizes of public/media/original, so images reserve their space before they load. */
 const sizes: Record<string, number[]> = photoSizes;
 
 function photo(file: string, alt: string, caption?: string): LegacyPhoto {
   const [width, height] = sizes[file] ?? [];
-  return { src: `/media/original/${encodeURIComponent(file)}`, alt, caption, width, height };
+  return {
+    src: `/media/original/${encodeURIComponent(file)}`,
+    alt,
+    caption,
+    width,
+    height,
+    ...responsiveImageSet(`original/${file}`),
+  };
 }
 
 export const headshots = [
@@ -79,7 +97,7 @@ export const reels = {
     tagline: "Approachable - Friendly - Quirky - Fun",
     videoId: "pVpvLjQslgM",
     sourceUrl: "https://www.youtube.com/watch?v=pVpvLjQslgM",
-    poster: { src: "/media/reels/commercial.jpg", alt: "Leighton Agency title card for Joe Flowers’s commercial reel" },
+    poster: { src: "/media/reels/commercial.jpg", alt: "Leighton Agency title card for Joe Flowers’s commercial reel", ...responsiveImageSet("reels/commercial.jpg") },
   },
   theatrical: {
     title: "Theatrical Reel",

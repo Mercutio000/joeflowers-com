@@ -8,6 +8,7 @@
     "preview": "astro preview",
     "optimize:images": "node scripts/optimize-images.mjs",
     "photo-sizes": "node scripts/photo-sizes.mjs",
+    "acting:image-variants": "node scripts/generate-acting-image-variants.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

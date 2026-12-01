@@ -4,7 +4,8 @@ import PhotoGrid from "../components/PhotoGrid.astro";
 import Reel from "../components/Reel.astro";
 import PageBanner from "../components/PageBanner.astro";
 import Representation from "../components/Representation.astro";
-import { headshots, onSet, reels, resumePdf } from "../content/legacy";
+import { headshots, onSet, reels, resumePdf, responsiveImageSet } from "../content/legacy";
+const actingBannerSet = responsiveImageSet("acting-banner");
 import PlayTitleText from "../components/PlayTitleText.astro";
 const { commercial, theatrical } = reels;
 ---
@@ -13,6 +14,8 @@ const { commercial, theatrical } = reels;
     title="Acting"
     lede="Stage, film and commercial work since 1996. Talent of Leighton Agency since 1997."
     image="/media/original/9bec8df9-5c1c_Tenet_Health.jpg"
+    srcSet={actingBannerSet?.srcSet}
+    imageSizes={actingBannerSet?.sizes}
     alt="Joe Flowers seated in front of a green screen on a commercial set, surrounded by cameras and lights"
     focus="55% 50%"
     muted
@@ -45,7 +48,7 @@ const { commercial, theatrical } = reels;
         <p>You’ve come to the right place.</p>
       </blockquote>
       <ul class="headshots">
-        {headshots.map(({ src, alt }) => <li><a href={src}><img src={src} alt={alt} loading="lazy" data-reveal /></a></li>)}
+        {headshots.map(({ src, alt, width, height, srcSet, sizes }) => <li><a href={src}><picture>{srcSet && <source srcset={srcSet} sizes={sizes} type="image/webp" />}<img src={src} alt={alt} width={width} height={height} loading="lazy" decoding="async" data-reveal /></picture></a></li>)}
       </ul>
     </section>
 

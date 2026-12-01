@@ -111,6 +111,37 @@ test("robots.txt points to a sitemap that lists the five main pages", async ({ r
   for (const route of ["", "directing/", "teaching/", "acting/", "about/"]) expect(sitemap).toContain(`<loc>https://www.joeflowers.com/${route}</loc>`);
 });
 
+test("Acting page uses responsive WebP variants and keeps original-resolution photo links", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/acting");
+
+  const banner = page.locator(".banner img");
+  await expect(page.locator(".banner source[type='image/webp']")).toHaveAttribute("srcset", /acting-banner-640\.webp 640w/);
+  await expect.poll(() => banner.evaluate((image: HTMLImageElement) => image.currentSrc)).toContain("/media/acting-responsive/acting-banner-");
+
+  const headshots = page.locator(".headshots img");
+  await expect(page.locator(".headshots source[type='image/webp']")).toHaveCount(3);
+  await headshots.evaluateAll(async (images: HTMLImageElement[]) => {
+    images.forEach((image) => { image.loading = "eager"; });
+    await Promise.all(images.map((image) => image.decode()));
+  });
+  const headshotData = await headshots.evaluateAll((images: HTMLImageElement[]) => images.map((image) => ({ src: image.currentSrc, width: image.naturalWidth })));
+  expect(headshotData.every(({ src, width }) => src.includes("/media/acting-responsive/") && width > 0)).toBe(true);
+  await expect(page.locator(".headshots a").first()).toHaveAttribute("href", /\/media\/original\//);
+
+  const onSet = page.locator("#on-set img");
+  await expect(page.locator("#on-set source[type='image/webp']")).toHaveCount(13);
+  await onSet.evaluateAll(async (images: HTMLImageElement[]) => {
+    images.forEach((image) => { image.loading = "eager"; });
+    await Promise.all(images.map((image) => image.decode()));
+  });
+  const responsiveOnSet = await onSet.evaluateAll((images: HTMLImageElement[]) => images.filter((image) => image.currentSrc.includes("/media/acting-responsive/")).length);
+  expect(responsiveOnSet).toBeGreaterThanOrEqual(12);
+  await expect(page.locator("#on-set a").first()).toHaveAttribute("href", /\/media\/original\//);
+
+  await expect(page.locator("#commercial .reel-frame source[type='image/webp']")).toHaveAttribute("srcset", /commercial-reel-poster-480\.webp 480w/);
+});
+
 test("photo grids reserve image space so the page does not shift while loading", async ({ page }) => {
   await page.goto("/acting");
   const unsized = await page.locator("#on-set img").evaluateAll((images: HTMLImageElement[]) =>
