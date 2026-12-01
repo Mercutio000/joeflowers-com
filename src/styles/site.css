@@ -57,7 +57,7 @@ li { margin-bottom: .3rem; }
 /* Header */
 .masthead { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 94%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .masthead-inner { display: flex; min-height: 4.5rem; gap: 1rem 2rem; align-items: center; justify-content: space-between; }
-.wordmark { flex: none; font: 800 1.2rem/1 var(--display); letter-spacing: -.04em; text-transform: uppercase; text-decoration: none; }
+.wordmark { flex: none; padding-block: .7rem; margin-block: -.7rem; font: 800 1.2rem/1 var(--display); letter-spacing: -.04em; text-transform: uppercase; text-decoration: none; }
 .masthead nav { display: flex; gap: .5rem 2rem; }
 .masthead nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-bottom: 2px solid transparent; }
 .masthead nav a:hover { border-bottom-color: #5c5852; }
@@ -72,7 +72,7 @@ li { margin-bottom: .3rem; }
 .pill:hover { background: transparent; color: var(--text); border-color: var(--red); }
 .pill.ghost { background: transparent; color: var(--text); border-color: #5c5852; }
 .pill.ghost:hover { border-color: var(--red); }
-.text-link { font-weight: 700; text-decoration: none; }
+.text-link { display: inline-block; padding-block: .6rem; margin-block: -.6rem; font-weight: 700; text-decoration: none; }
 .text-link::after { content: " →"; color: var(--red); }
 .text-link:hover { text-decoration: underline; text-decoration-color: var(--red); }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem 1.25rem; align-items: center; margin-top: 1.75rem; }
@@ -123,8 +123,8 @@ a[href^="tel:"] { white-space: nowrap; }
 .footer-inner p { color: var(--muted); margin: .6rem 0 0; font-size: .95rem; }
 .footer-links { list-style: none; padding: 0; margin: 0; color: var(--muted); font-size: .95rem; line-height: 2.4; }
 .footer-links a { color: var(--text); }
-.site-footer nav { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
-.site-footer nav a { font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
+.site-footer nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.site-footer nav a { padding-block: .65rem; font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
 .site-footer nav a:hover { color: var(--muted); }
 
 @media (max-width: 860px) {
