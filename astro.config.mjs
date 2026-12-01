@@ -15,6 +15,7 @@ const remotePreviewAccess = {
 };
 // ---- END v0 preview fix ----------------------------------------------------
 export default defineConfig({
+  site: "https://joeflowers.com",
   output: "static",
   devToolbar: { enabled: false },
 

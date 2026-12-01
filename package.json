@@ -6,6 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
+    "optimize:images": "node scripts/optimize-images.mjs",
+    "photo-sizes": "node scripts/photo-sizes.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

@@ -33,6 +33,16 @@ npm run test:e2e   # builds are tested against `astro preview` on port 4340
 | Client logo strip | `src/components/LogoMarquee.astro`, logos in `public/media/logos/` |
 | Shared styles | `src/styles/site.css` |
 | CV and résumé downloads | `public/media/Joe-Flowers-CV.pdf`, `public/media/Joe-Flowers-Resume.pdf` |
+| Social sharing tags, canonical URLs | `src/layouts/SiteLayout.astro` (site URL set in `astro.config.mjs`) |
+| Search engine files | `public/robots.txt`, `public/sitemap.xml` (add a line when you add a page) |
+| Security and caching headers | `vercel.json` |
+| Image dimensions for the photo grid | `src/content/photo-sizes.json`, written by `npm run photo-sizes` |
+
+## Adding or replacing photos
+
+1. Put the photo in `public/media/` (headshots and on-set stills live in `public/media/original/`).
+2. Run `npm run optimize:images` to shrink anything oversized. It skips files that are already small, and `-- --dry-run` previews the savings.
+3. Run `npm run photo-sizes` so the photo grid keeps reserving the right space while images load.
 
 The public CV omits Joe's home address, personal phone and references. Keep it that way when replacing it.
 

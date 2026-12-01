@@ -11,7 +11,7 @@ const { title, videoId, sourceUrl, poster } = Astro.props;
 ---
 <div class="reel" data-reel={videoId} data-title={title}>
   <div class="reel-frame">
-    <img src={poster.src} alt={poster.alt} />
+    <img src={poster.src} alt={poster.alt} loading="lazy" decoding="async" />
     <button type="button" class="pill" hidden>Play {title.toLowerCase()}</button>
   </div>
   <p><a href={sourceUrl}>Watch on YouTube</a></p>

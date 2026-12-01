@@ -20,11 +20,12 @@ const { productions, heading, intro, feature = false } = Astro.props;
   <div class:list={["production-list house-lights", { feature }]}>
     {productions.map(({ id, title, year, note, lead, photos }) => (
       <article class="production">
-        <a href={photos[0].src} data-production={id} aria-label={`${title}, open photo gallery`}>
-          <img src={lead.src} alt={lead.alt} loading="lazy" decoding="async" data-reveal />
+        <a href={photos[0].src} data-production={id}>
+          <img src={lead.src} alt="" loading="lazy" decoding="async" data-reveal />
           <span class="production-title"><PlayTitleText text={title} /></span>
           <span class="production-year">{year}</span>
           <span class="production-meta">{note ? `${note} · ` : ""}{photos.length} photos</span>
+          <span class="visually-hidden">Open photo gallery</span>
         </a>
       </article>
     ))}

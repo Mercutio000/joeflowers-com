@@ -24,7 +24,7 @@ const awards = [
         <p class="bio-lead">Joe Flowers has directed 55+ productions and has led theatre at North Valley Arts Academies since 2007, growing the program from 12 students to more than&nbsp;90. His <em>Hadestown</em> was named Arizona’s Musical of the Year at the 2025–26 ASU Gammage High School Musical Theater Awards.</p>
       </div>
       <div class="collage">
-        <img class="big" src={headshots[2].src} alt={headshots[2].alt} data-reveal />
+        <img class="big" src={headshots[2].src} alt={headshots[2].alt} width={headshots[2].width} height={headshots[2].height} fetchpriority="high" />
       </div>
       <div class="about-rest">
         <p>He has taught acting for twenty years, at Paradise Valley and Scottsdale Community Colleges, Illinois State University, Childsplay and the Illinois Shakespeare Festival. From 2010 to 2020 he directed ten original summer productions with young people from shelters and foster care for Free Arts of Arizona.</p>
@@ -84,7 +84,9 @@ const awards = [
   .bio-lead { font-size: clamp(1.15rem, 2vw, 1.35rem); line-height: 1.5; }
   .collage { display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; }
   .collage img { width: 100%; object-fit: cover; }
-  .collage .big { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 5; object-position: 50% 20%; max-height: 40rem; }
+  .collage .big { grid-column: 1 / -1; grid-row: 1; aspect-ratio: 4 / 5; object-position: 50% 20%; max-height: 40rem; animation: portrait-in 1.6s cubic-bezier(.2, .7, .2, 1) both; }
+  @keyframes portrait-in { from { opacity: 0; transform: scale(1.04); } }
+  @media (prefers-reduced-motion: reduce) { .collage .big { animation: none; } }
   .collage .small { grid-column: 1 / 7; grid-row: 1; aspect-ratio: 1; margin-bottom: -10%; border: 6px solid var(--bg); }
   .awards { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
   .awards li { display: grid; grid-template-columns: 6.5rem 1fr; gap: .2rem 1.5rem; margin: 0; padding: 1rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }

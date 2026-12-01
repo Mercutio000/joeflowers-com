@@ -33,7 +33,6 @@ const { commercial, theatrical } = reels;
             <Reel {...reel} />
             <h3 id={`${id}-title`}>{reel.title}</h3>
             <p class="reel-tagline">{reel.tagline}</p>
-            <p class="reel-video-title">{reel.videoTitle}</p>
           </section>
         ))}
       </div>
@@ -90,7 +89,6 @@ const { commercial, theatrical } = reels;
   .reel-block { scroll-margin-top: 6rem; }
   .reel-block h3 { margin: 1rem 0 .3rem; }
   .reel-tagline { margin: 0; letter-spacing: .02em; }
-  .reel-video-title { margin: .15rem 0 0; color: var(--muted); font-size: .92rem; }
   .casting-quote { margin: 0 0 clamp(1.6rem, 4vw, 2.4rem); padding: 0; max-width: 40rem; font-size: clamp(1.15rem, 2.2vw, 1.4rem); line-height: 1.5; }
   .casting-quote p:last-child { color: var(--muted); }
   .headshots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: clamp(.75rem, 2vw, 1.25rem); }
