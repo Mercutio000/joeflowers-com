@@ -1,0 +1,23 @@
+{
+  "outputDirectory": "/media/acting-responsive",
+  "sources": [
+    { "source": "original/1619537153692_IMG_7299ac.jpg", "id": "headshot-jacket", "sizes": "(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1619536613707_IMG_6960ac.jpg", "id": "headshot-plaid", "sizes": "(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1619628357908_IMG_7265a.jpeg", "id": "headshot-blue-jacket", "sizes": "(min-width: 64rem) 25vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1485793602905_a_stray_shoot4.jpg", "id": "onset-stray-clapperboard", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1485734343034_image-asset.jpeg", "id": "onset-ruperts-ship", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1485734587109_image-asset.jpeg", "id": "onset-frankenstein", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1485734541437_image-asset.jpeg", "id": "onset-american-blackout", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1485734383206_image-asset.jpeg", "id": "onset-countdown", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1485734476869_image-asset.jpeg", "id": "onset-stray-cast", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1485734632951_image-asset.jpeg", "id": "onset-lost-mail", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/796897ef-a350_IMG_20230430_144644424.jpg", "id": "onset-pomi", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/9bec8df9-5c1c_Tenet_Health.jpg", "id": "onset-tenet", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/8854c1f0-b02e_Oklahoma_Lottery.jpg", "id": "onset-oklahoma-lottery", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1485734809565_image-asset.jpeg", "id": "onset-nephila", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1485734719439_image-asset.jpeg", "id": "onset-lost-mail-cast", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/1485796930392_DVD_cover_rough.png", "id": "onset-stray-dvd", "sizes": "(min-width: 64rem) 33vw, (min-width: 40rem) 50vw, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 },
+    { "source": "original/9bec8df9-5c1c_Tenet_Health.jpg", "key": "acting-banner", "id": "acting-banner", "sizes": "100vw", "widths": [640, 960, 1280, 1600], "quality": 78 },
+    { "source": "reels/commercial.jpg", "id": "commercial-reel-poster", "sizes": "(min-width: 64rem) 62rem, calc(100vw - 2rem)", "widths": [480, 800, 1200], "quality": 80 }
+  ]
+}

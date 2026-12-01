@@ -109,6 +109,7 @@ a[href^="tel:"] { white-space: nowrap; }
 .image-grid { columns: 3 17rem; column-gap: clamp(.75rem, 2vw, 1.25rem); }
 .image-grid > * { break-inside: avoid; margin: 0 0 clamp(.75rem, 2vw, 1.25rem); }
 .image-grid a { display: block; }
+.image-grid picture { display: block; }
 .image-grid img { width: 100%; background: var(--panel); transition: opacity .25s ease; }
 .image-grid a:hover img { opacity: .85; }
 .image-grid figcaption { padding-top: .5rem; color: var(--muted); font-size: .9rem; }
