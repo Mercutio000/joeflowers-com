@@ -37,8 +37,8 @@ const schools = ["USC School of Cinematic Arts", "UCLA", "Cornell", "Columbia Co
     <ul class="facts section" aria-label="At a glance">
       <li><strong>Teacher of the Year</strong><span>Arizona Thespians, 2022</span></li>
       <li><strong>Director of Theatre</strong><span>North Valley Arts Academies, since 2007</span></li>
-      <li><strong>College faculty</strong><span>Paradise Valley CC, Scottsdale CC, Illinois State</span></li>
-      <li><strong>60+ young artists</strong><span>Ten summers with Free Arts of Arizona</span></li>
+      <li><strong>Trauma Informed Teaching</strong><span>Paradise Valley CC, Scottsdale CC, Illinois State</span></li>
+      <li><a class="fact-link" href="https://arthealsaz.org/" target="_blank" rel="noopener noreferrer"><strong>60+ young artists</strong><span>Ten summers with Free Arts of Arizona</span></a></li>
     </ul>
 
     <section class="section academy" aria-labelledby="academy-title">
@@ -111,6 +111,8 @@ const schools = ["USC School of Cinematic Arts", "UCLA", "Cornell", "Columbia Co
 </SiteLayout>
 <style>
   .kicker-line { color: var(--red); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .fact-link { display: block; color: inherit; text-decoration: none; }
+  .fact-link:hover strong { text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: .18em; }
   .academy { display: grid; gap: 2.5rem clamp(2.5rem, 6vw, 5rem); align-items: center; }
   .collage { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; }
   .collage img { width: 100%; object-fit: cover; }
