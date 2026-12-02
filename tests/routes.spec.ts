@@ -26,6 +26,8 @@ test("the CV and résumé download as PDFs from the homepage and About", async (
     expect(response.headers()["content-type"], route).toContain("application/pdf");
     expect((await response.body()).subarray(0, 5).toString()).toBe("%PDF-");
   }
+  await page.goto("/about");
+  await expect(page.locator("#contact").getByRole("link", { name: "Download full CV (PDF)" })).toHaveAttribute("href", "/media/Joe-Flowers-Artistic-Director-CV.pdf");
 });
 
 test("reels load on request only", async ({ page }) => {
