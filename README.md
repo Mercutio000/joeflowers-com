@@ -32,7 +32,7 @@ npm run test:e2e   # builds are tested against `astro preview` on port 4340
 | Headshots, on-set photos, reels, coaching list | `src/content/legacy.ts` |
 | Client logo strip | `src/components/LogoMarquee.astro`, logos in `public/media/logos/` |
 | Shared styles | `src/styles/site.css` |
-| CV and résumé downloads | `public/media/Joe-Flowers-CV.pdf`, `public/media/Joe-Flowers-Resume.pdf` |
+| CV and résumé downloads | `public/media/Joe-Flowers-Artistic-Director-CV.pdf`, `public/media/Joe-Flowers-CV.pdf`, `public/media/Joe-Flowers-Resume.pdf` |
 | Social sharing tags, canonical URLs | `src/layouts/SiteLayout.astro` (site URL set in `astro.config.mjs`) |
 | Search engine files | `public/robots.txt`, `public/sitemap.xml` (add a line when you add a page) |
 | Security and caching headers | `vercel.json` |

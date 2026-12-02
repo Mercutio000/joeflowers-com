@@ -18,8 +18,8 @@ test("every page loads with a heading", async ({ page }) => {
   }
 });
 
-test("the résumé downloads as a PDF from the homepage and About", async ({ page, request }) => {
-  for (const [route, name] of [["/about", "Download acting résumé (PDF)"], ["/about", "Download full CV (PDF)"]] as const) {
+test("the CV and résumé download as PDFs from the homepage and About", async ({ page, request }) => {
+  for (const [route, name] of [["/", "Download CV (PDF)"], ["/about", "Download acting résumé (PDF)"], ["/about", "Download full CV (PDF)"]] as const) {
     await page.goto(route);
     const pdf = await page.locator("main").getByRole("link", { name }).first().getAttribute("href");
     const response = await request.get(pdf!);
