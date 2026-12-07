@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/media/Joe-Flowers-CV.pdf", "destination": "/media/Joe-Flowers-Artistic-Director-CV.pdf", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
