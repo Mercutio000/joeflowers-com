@@ -1,7 +1,7 @@
 ---
 import ProductionDialog from "./ProductionDialog.astro";
 import PlayTitleText from "./PlayTitleText.astro";
-import { coverSrcSet, type Production } from "../content/productions";
+import { coverSrcSet, productionPath, type Production } from "../content/productions";
 
 interface Props {
   productions: readonly Production[];
@@ -28,7 +28,7 @@ const sizesFor = (index: number) => !feature ? gridSizes : index === 0 ? feature
   <div class:list={["production-list house-lights", { feature }]}>
     {productions.map(({ id, title, year, note, lead, photos }, index) => (
       <article class="production">
-        <a href={photos[0].src} data-production={id}>
+        <a href={productionPath(id)} data-production={id}>
           <img src={lead.src} srcset={lead.thumb && coverSrcSet(lead.thumb)} sizes={lead.thumb && sizesFor(index)} alt="" loading="lazy" decoding="async" data-reveal />
           <span class="production-title"><PlayTitleText text={title} /></span>
           <span class="production-year">{year}</span>

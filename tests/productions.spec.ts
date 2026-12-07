@@ -214,6 +214,114 @@ test("the homepage picks the largest cover for the featured card and the smalles
   expect(files[2]).toMatch(/^come-from-away-2026-480\.webp$/);
 });
 
+test("every production card links to that show's own page, not to a photo file", async ({ page }) => {
+  for (const route of ["/", "/directing"]) {
+    await page.goto(route);
+    const cards = await page.locator("[data-production]").evaluateAll((anchors: HTMLAnchorElement[]) =>
+      anchors.map((anchor) => ({ id: anchor.dataset.production, href: anchor.getAttribute("href") })));
+    expect(cards.length, route).toBeGreaterThanOrEqual(3);
+    for (const { id, href } of cards) expect(href, `${route}: ${id}`).toBe(`/directing/${id}/`);
+  }
+});
+
+test("opening a gallery puts the show's address in the address bar, and Back and Escape return to the listing", async ({ page }) => {
+  await page.goto("/directing");
+  const gallery = page.getByRole("dialog", { name: "Hadestown" });
+  await page.getByRole("link", { name: /^Hadestown 2024\b/ }).click();
+  await expect(gallery).toBeVisible();
+  await expect(page).toHaveURL(/\/directing\/hadestown-2024\/$/);
+
+  await page.goBack();
+  await expect(gallery).toBeHidden();
+  await expect(page).toHaveURL(/\/directing\/?$/);
+
+  await page.goForward();
+  await expect(gallery).toBeVisible();
+  await expect(page).toHaveURL(/\/directing\/hadestown-2024\/$/);
+
+  await page.keyboard.press("Escape");
+  await expect(gallery).toBeHidden();
+  await expect(page).toHaveURL(/\/directing\/?$/);
+});
+
+test("Back closes an open photo and its gallery together", async ({ page }) => {
+  await page.goto("/directing");
+  await page.getByRole("link", { name: /^Hadestown 2024\b/ }).click();
+  await page.getByRole("dialog", { name: "Hadestown" }).getByRole("button", { name: "View photo 3 of 39" }).click();
+  const viewer = page.getByRole("dialog", { name: "Photo" });
+  await expect(viewer).toBeVisible();
+  await page.goBack();
+  await expect(viewer).toBeHidden();
+  await expect(page.getByRole("dialog", { name: "Hadestown" })).toBeHidden();
+  await expect(page).toHaveURL(/\/directing\/?$/);
+});
+
+test("a production's own page shows its gallery and opens photos full screen", async ({ page }) => {
+  await page.goto("/directing/hadestown-2024/");
+  await expect(page).toHaveTitle("Hadestown (2024) | Joe Flowers");
+  const heading = page.getByRole("heading", { level: 1 });
+  await expect(heading).toHaveText("Hadestown");
+  await expect(heading.locator("em")).toHaveCSS("font-style", "italic");
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", "https://www.joeflowers.com/directing/hadestown-2024/");
+  await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", "https://www.joeflowers.com/media/productions/hadestown-2024-cover.jpg");
+  await expect(page.locator('#main-nav a[href="/directing"]')).toHaveAttribute("aria-current", "true");
+
+  const photos = page.getByRole("list", { name: "Photos" }).getByRole("link");
+  await expect(photos).toHaveCount(39);
+  await photos.nth(1).click();
+  const viewer = page.getByRole("dialog", { name: "Photo" });
+  await expect(viewer.getByRole("status")).toHaveText("2 of 39");
+  await expect.poll(() => viewer.getByRole("img").evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/\/media\/productions\/hadestown-2024__\d+\.jpg$/);
+  await page.keyboard.press("Escape");
+  await expect(viewer).toBeHidden();
+  await expect(photos.nth(1)).toBeFocused();
+  await expect(page).toHaveURL(/\/directing\/hadestown-2024\/$/);
+});
+
+test("without JavaScript a card still opens the production's page with its photos", async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false });
+  try {
+    const page = await context.newPage();
+    await page.goto("/directing");
+    await page.getByRole("link", { name: /^Hadestown 2024\b/ }).click();
+    await expect(page).toHaveURL(/\/directing\/hadestown-2024\/$/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Hadestown");
+    const hrefs = await page.getByRole("list", { name: "Photos" }).getByRole("link").evaluateAll((links: HTMLAnchorElement[]) => links.map((link) => link.getAttribute("href")));
+    expect(hrefs).toHaveLength(39);
+    expect(hrefs.every((href) => /^\/media\/productions\/hadestown-2024__\d+\.jpg$/.test(href ?? ""))).toBe(true);
+  } finally {
+    await context.close();
+  }
+});
+
+test("a card opened in a new tab lands on the production's page", async ({ page, context, isMobile }) => {
+  test.skip(isMobile, "needs a pointer with modifier keys");
+  await page.goto("/directing");
+  const [tab] = await Promise.all([
+    context.waitForEvent("page"),
+    page.getByRole("link", { name: /^Hadestown 2024\b/ }).click({ modifiers: ["Control"] }),
+  ]);
+  await tab.waitForLoadState();
+  await expect(tab).toHaveURL(/\/directing\/hadestown-2024\/$/);
+  await expect(tab.getByRole("heading", { level: 1 })).toHaveText("Hadestown");
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
+test("every production has a page that loads, links back, and is in the sitemap", async ({ page, request }) => {
+  await page.goto("/directing");
+  const hrefs = await page.locator("[data-production]").evaluateAll((anchors: HTMLAnchorElement[]) => anchors.map((anchor) => anchor.getAttribute("href") ?? ""));
+  expect(hrefs).toHaveLength(SHOWS);
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  for (const href of hrefs) {
+    expect(sitemap, `${href} is missing from public/sitemap.xml`).toContain(`<loc>https://www.joeflowers.com${href}</loc>`);
+    const response = await request.get(href);
+    expect(response.ok(), href).toBeTruthy();
+    const html = await response.text();
+    expect(html, href).toContain("<h1");
+    expect(html, href).toContain('href="/directing/"');
+  }
+});
+
 test("a one-photo production opens without photo step controls", async ({ page }) => {
   await page.route("**/directing", async (route) => {
     const response = await route.fetch();

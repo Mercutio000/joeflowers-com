@@ -1,0 +1,87 @@
+---
+// Full-screen photo viewer shared by the in-page gallery and each production's own page.
+// Open it with: document.dispatchEvent(new CustomEvent("open-photo", { detail })) (see OpenPhotoDetail).
+---
+<dialog class="lightbox" aria-label="Photo">
+  <img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+  <p class="gallery-error" hidden>Photo unavailable.</p>
+  <button type="button" class="circle-button lb-close" data-close-photo aria-label="Back to all photos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="gallery-steps">
+    <button type="button" class="circle-button" data-gallery-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <output aria-live="polite"></output>
+    <button type="button" class="circle-button" data-gallery-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+</dialog>
+
+<style>
+  .lightbox::backdrop { background: rgb(0 0 0 / .92); backdrop-filter: blur(6px); }
+  .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--text); overscroll-behavior: contain; }
+  .lightbox[open] { display: grid; place-items: center; }
+  .lightbox img { max-width: 100%; max-height: 100dvh; object-fit: contain; }
+  .lb-close { position: absolute; top: 1rem; right: 1rem; font-size: 1.45rem; background: rgb(0 0 0 / .55); }
+  .gallery-steps { position: absolute; bottom: 1rem; left: 50%; translate: -50% 0; display: flex; gap: .75rem; align-items: center; padding: .4rem; border-radius: 99rem; background: rgb(0 0 0 / .6); }
+  .gallery-steps output { min-width: 4.1rem; text-align: center; color: var(--text); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .gallery-error { margin: 0; color: var(--muted); }
+</style>
+
+<script>
+  import type { GalleryPhoto, OpenPhotoDetail } from "../content/production-images";
+
+  const lightbox = document.querySelector<HTMLDialogElement>(".lightbox");
+  if (lightbox) {
+    const image = lightbox.querySelector("img")!;
+    const error = lightbox.querySelector<HTMLElement>(".gallery-error")!;
+    const steps = lightbox.querySelector<HTMLElement>(".gallery-steps")!;
+    const count = lightbox.querySelector("output")!;
+    let photos: readonly GalleryPhoto[] = [];
+    let index = 0;
+    let focusFor: OpenPhotoDetail["focusFor"] = () => null;
+
+    function showPhoto() {
+      const photo = photos[index];
+      if (!photo) return;
+      error.hidden = true;
+      image.hidden = false;
+      image.alt = photo.alt;
+      image.src = photo.src;
+      count.value = `${index + 1} of ${photos.length}`;
+      const next = photos[(index + 1) % photos.length];
+      if (next) new Image().src = next.src;
+    }
+
+    function advance(step: number) {
+      if (photos.length < 2) return;
+      index = (index + step + photos.length) % photos.length;
+      showPhoto();
+    }
+
+    document.addEventListener("open-photo", (event) => {
+      ({ photos, index, focusFor } = (event as CustomEvent<OpenPhotoDetail>).detail);
+      steps.hidden = photos.length < 2;
+      showPhoto();
+      lightbox.showModal();
+    });
+    document.addEventListener("close-photo", () => { if (lightbox.open) lightbox.close(); });
+
+    image.addEventListener("error", () => {
+      if (!lightbox.open) return;
+      image.hidden = true;
+      error.hidden = false;
+    });
+    lightbox.querySelector("[data-close-photo]")!.addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
+    for (const button of lightbox.querySelectorAll<HTMLButtonElement>("[data-gallery-step]")) {
+      button.addEventListener("click", () => advance(Number(button.dataset.galleryStep)));
+    }
+    lightbox.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+        event.preventDefault();
+        advance(event.key === "ArrowRight" ? 1 : -1);
+      }
+    });
+    lightbox.addEventListener("close", () => {
+      image.removeAttribute("src");
+      focusFor(index)?.focus({ preventScroll: false });
+    });
+  }
+</script>

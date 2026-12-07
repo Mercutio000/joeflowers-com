@@ -5,6 +5,9 @@
  */
 export type ProductionPhoto = { src: string; alt: string; credit?: string; thumb?: string };
 
+/** Each production has its own page; the cards link to it. */
+export const productionPath = (id: string) => `/directing/${id}/`;
+
 export const coverWidths = [480, 800, 1200] as const;
 export const coverSrcSet = (thumb: string) => coverWidths.map((width) => `${thumb}-${width}.webp ${width}w`).join(", ");
 export type Production = {
