@@ -30,6 +30,20 @@ test("the CV and résumé download as PDFs from the homepage and About", async (
   await expect(page.locator("#contact").getByRole("link", { name: "Download full CV (PDF)" })).toHaveAttribute("href", "/media/Joe-Flowers-Artistic-Director-CV.pdf");
 });
 
+test("every CV link on every page, including the footer, downloads the same file", async ({ page, request }) => {
+  const hrefs = new Set<string>();
+  for (const route of ["/", "/directing", "/teaching", "/acting", "/about"]) {
+    await page.goto(route);
+    const links = await page.locator("a[href]").evaluateAll((anchors: HTMLAnchorElement[]) =>
+      anchors.filter((a) => /\bCV\b/.test(a.textContent ?? "")).map((a) => a.getAttribute("href") ?? ""));
+    expect(links.length, `${route} has a CV link`).toBeGreaterThan(0);
+    links.forEach((href) => hrefs.add(href));
+  }
+  expect([...hrefs]).toEqual(["/media/Joe-Flowers-Artistic-Director-CV.pdf"]);
+  const response = await request.get([...hrefs][0]);
+  expect(response.headers()["content-type"]).toContain("application/pdf");
+});
+
 test("reels load on request only", async ({ page }) => {
   const warnings: string[] = [];
   page.on("console", (message) => { if (["warning", "error"].includes(message.type())) warnings.push(message.text()); });
