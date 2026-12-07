@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
 test("navigation has four tabs and an always-visible contact button", async ({ page, isMobile }) => {
@@ -42,6 +43,15 @@ test("every CV link on every page, including the footer, downloads the same file
   expect([...hrefs]).toEqual(["/media/Joe-Flowers-Artistic-Director-CV.pdf"]);
   const response = await request.get([...hrefs][0]);
   expect(response.headers()["content-type"]).toContain("application/pdf");
+});
+
+// `astro preview` ignores vercel.json, so the redirect is checked from the config itself.
+test("the retired CV address forwards to the current CV and the old file is gone", async () => {
+  const config = JSON.parse(readFileSync("vercel.json", "utf8")) as { redirects?: { source: string; destination: string; permanent?: boolean }[] };
+  const redirect = config.redirects?.find((entry) => entry.source === "/media/Joe-Flowers-CV.pdf");
+  expect(redirect).toEqual({ source: "/media/Joe-Flowers-CV.pdf", destination: "/media/Joe-Flowers-Artistic-Director-CV.pdf", permanent: true });
+  expect(existsSync("public/media/Joe-Flowers-CV.pdf")).toBe(false);
+  expect(existsSync(`public${redirect!.destination}`)).toBe(true);
 });
 
 test("reels load on request only", async ({ page }) => {
