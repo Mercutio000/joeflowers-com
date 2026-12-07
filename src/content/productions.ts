@@ -1,4 +1,5 @@
-export type ProductionPhoto = { src: string; alt: string; credit?: string };
+/** `thumb` is the path of the gallery thumbnails without size or extension: `<thumb>-320.webp` and `<thumb>-640.webp`. */
+export type ProductionPhoto = { src: string; alt: string; credit?: string; thumb?: string };
 export type Production = {
   id: string;
   title: string;
@@ -22,10 +23,10 @@ function production(
   const list = typeof descriptions === "number"
     ? Array.from({ length: descriptions }, (_, index) => `${title} at North Valley Arts Academies, production photo ${index + 1}`)
     : descriptions;
-  const photos = list.map((description, index): ProductionPhoto | null => description === null ? null : {
-    src: `/media/productions/${id}__${String(index).padStart(2, "0")}.jpg`,
-    alt: description,
-    credit,
+  const photos = list.map((description, index): ProductionPhoto | null => {
+    if (description === null) return null;
+    const name = `${id}__${String(index).padStart(2, "0")}`;
+    return { src: `/media/productions/${name}.jpg`, thumb: `/media/productions/thumbs/${name}`, alt: description, credit };
   });
 
   const lead = photos[leadIndex]!;
@@ -34,7 +35,7 @@ function production(
     title,
     year,
     note,
-    lead: { ...lead, src: `/media/productions/${id}-cover.jpg` },
+    lead: { src: `/media/productions/${id}-cover.jpg`, alt: lead.alt, credit: lead.credit },
     photos: [lead, ...photos.filter((photo) => photo !== null && photo !== lead)],
   };
 }
