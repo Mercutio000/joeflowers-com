@@ -1,4 +1,12 @@
-export type ProductionPhoto = { src: string; alt: string; credit?: string };
+/**
+ * `thumb` is the path of the responsive WebP copies without size or extension.
+ * A gallery photo has `<thumb>-320.webp` and `<thumb>-640.webp`; a production's `lead` (its card cover) has
+ * `<thumb>-480.webp`, `-800.webp` and `-1200.webp`. Both are written by `npm run production:thumbnails`.
+ */
+export type ProductionPhoto = { src: string; alt: string; credit?: string; thumb?: string };
+
+export const coverWidths = [480, 800, 1200] as const;
+export const coverSrcSet = (thumb: string) => coverWidths.map((width) => `${thumb}-${width}.webp ${width}w`).join(", ");
 export type Production = {
   id: string;
   title: string;
@@ -22,10 +30,10 @@ function production(
   const list = typeof descriptions === "number"
     ? Array.from({ length: descriptions }, (_, index) => `${title} at North Valley Arts Academies, production photo ${index + 1}`)
     : descriptions;
-  const photos = list.map((description, index): ProductionPhoto | null => description === null ? null : {
-    src: `/media/productions/${id}__${String(index).padStart(2, "0")}.jpg`,
-    alt: description,
-    credit,
+  const photos = list.map((description, index): ProductionPhoto | null => {
+    if (description === null) return null;
+    const name = `${id}__${String(index).padStart(2, "0")}`;
+    return { src: `/media/productions/${name}.jpg`, thumb: `/media/productions/thumbs/${name}`, alt: description, credit };
   });
 
   const lead = photos[leadIndex]!;
@@ -34,7 +42,7 @@ function production(
     title,
     year,
     note,
-    lead: { ...lead, src: `/media/productions/${id}-cover.jpg` },
+    lead: { src: `/media/productions/${id}-cover.jpg`, thumb: `/media/productions/covers/${id}`, alt: lead.alt, credit: lead.credit },
     photos: [lead, ...photos.filter((photo) => photo !== null && photo !== lead)],
   };
 }

@@ -114,6 +114,106 @@ test("stage and musical titles are italicized across the website", async ({ page
   await expect(page.locator(".credits em")).toHaveText(["Hamlet", "Macbeth"]);
 });
 
+test("gallery thumbnails are small WebP files; the original loads only when a photo is opened", async ({ page }) => {
+  const originals: string[] = [];
+  page.on("request", (request) => {
+    const path = new URL(request.url()).pathname;
+    if (/\/media\/productions\/[^/]+__\d+\.jpg$/.test(path)) originals.push(path);
+  });
+  await page.goto("/directing");
+  await page.getByRole("link", { name: /^Hadestown 2024\b/ }).click();
+  const gallery = page.getByRole("dialog", { name: "Hadestown" });
+  const thumbs = gallery.locator(".photo-grid img");
+  await expect(thumbs).toHaveCount(39);
+
+  await thumbs.evaluateAll(async (images: HTMLImageElement[]) => {
+    images.forEach((image) => { image.loading = "eager"; });
+    await Promise.all(images.map((image) => image.decode().catch(() => {})));
+  });
+  const loaded = await thumbs.evaluateAll((images: HTMLImageElement[]) => images.map((image) => ({
+    file: image.currentSrc.split("/").pop() ?? "",
+    width: image.naturalWidth,
+    srcset: image.getAttribute("srcset") ?? "",
+  })));
+  for (const { file, width, srcset } of loaded) {
+    expect(file).toMatch(/^hadestown-2024__\d+-(320|640)\.webp$/);
+    expect(width).toBeGreaterThan(0);
+    expect(width).toBeLessThanOrEqual(640);
+    expect(srcset).toMatch(/-320\.webp 320w, .*-640\.webp 640w$/);
+  }
+  expect(originals, "the grid must not download the full photos").toEqual([]);
+
+  await gallery.getByRole("button", { name: "View photo 2 of 39" }).click();
+  const photo = page.getByRole("dialog", { name: "Photo" }).getByRole("img");
+  await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.currentSrc)).toMatch(/\/media\/productions\/hadestown-2024__\d+\.jpg$/);
+  await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(1000);
+});
+
+test("every gallery photo has both thumbnail sizes", async ({ page, request, isMobile }) => {
+  test.skip(isMobile, "the files are the same for every device");
+  test.setTimeout(60_000);
+  await page.goto("/directing");
+  const data = await page.locator(".production-gallery-data").textContent();
+  const photos = (JSON.parse(data!) as { photos: { src: string; thumb?: string }[] }[]).flatMap((production) => production.photos);
+  expect(photos.length).toBeGreaterThan(400);
+  const urls = photos.flatMap(({ src, thumb }) => {
+    expect(thumb, `${src} has no thumbnail path`).toBeTruthy();
+    return [`${thumb}-320.webp`, `${thumb}-640.webp`];
+  });
+  const missing: string[] = [];
+  for (let start = 0; start < urls.length; start += 60) {
+    await Promise.all(urls.slice(start, start + 60).map(async (url) => {
+      const response = await request.head(url);
+      if (!response.ok() || !(response.headers()["content-type"] ?? "").includes("image/webp")) missing.push(url);
+    }));
+  }
+  expect(missing).toEqual([]);
+});
+
+test("production cards use responsive WebP covers, and every cover size exists", async ({ page, request }) => {
+  const jpegCovers: string[] = [];
+  page.on("request", (req) => { if (/-cover\.jpg$/.test(new URL(req.url()).pathname)) jpegCovers.push(req.url()); });
+  await page.goto("/directing");
+  const covers = page.locator(".production img");
+  await expect(covers).toHaveCount(SHOWS);
+
+  const loaded = await covers.evaluateAll(async (images: HTMLImageElement[]) => {
+    images.forEach((image) => { image.loading = "eager"; });
+    await Promise.all(images.map((image) => image.decode().catch(() => {})));
+    return images.map((image) => ({ file: image.currentSrc.split("/").pop() ?? "", width: image.naturalWidth, srcset: image.getAttribute("srcset") ?? "" }));
+  });
+  for (const { file, width, srcset } of loaded) {
+    expect(file).toMatch(/-(480|800|1200)\.webp$/);
+    expect(width).toBeGreaterThan(0);
+    expect(srcset.split(", ")).toHaveLength(3);
+  }
+  expect(jpegCovers, "cards must not download the 1350px cover JPEGs").toEqual([]);
+
+  const urls = loaded.flatMap(({ srcset }) => srcset.split(", ").map((candidate) => candidate.split(" ")[0]));
+  const missing: string[] = [];
+  await Promise.all(urls.map(async (url) => {
+    const response = await request.head(url);
+    if (!response.ok() || !(response.headers()["content-type"] ?? "").includes("image/webp")) missing.push(url);
+  }));
+  expect(missing).toEqual([]);
+});
+
+test("the homepage picks the largest cover for the featured card and the smallest for the others", async ({ page, isMobile }) => {
+  test.skip(isMobile, "layout depends on the desktop viewport");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const covers = page.locator(".production img");
+  await expect(covers).toHaveCount(3);
+  const files = await covers.evaluateAll(async (images: HTMLImageElement[]) => {
+    images.forEach((image) => { image.loading = "eager"; });
+    await Promise.all(images.map((image) => image.decode().catch(() => {})));
+    return images.map((image) => image.currentSrc.split("/").pop() ?? "");
+  });
+  expect(files[0]).toMatch(/^hadestown-2024-1200\.webp$/);
+  expect(files[1]).toMatch(/^chicago-2025-480\.webp$/);
+  expect(files[2]).toMatch(/^come-from-away-2026-480\.webp$/);
+});
+
 test("a one-photo production opens without photo step controls", async ({ page }) => {
   await page.route("**/directing", async (route) => {
     const response = await route.fetch();

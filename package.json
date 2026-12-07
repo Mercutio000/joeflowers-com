@@ -9,6 +9,7 @@
     "optimize:images": "node scripts/optimize-images.mjs",
     "photo-sizes": "node scripts/photo-sizes.mjs",
     "acting:image-variants": "node scripts/generate-acting-image-variants.mjs",
+    "production:thumbnails": "node scripts/generate-production-thumbnails.mjs",
     "test:e2e": "playwright test"
   },
   "dependencies": {

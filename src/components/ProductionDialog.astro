@@ -74,6 +74,8 @@ const data = JSON.stringify(productions).replace(/</g, "\\u003c");
     const error = lightbox.querySelector<HTMLElement>(".gallery-error")!;
     const steps = lightbox.querySelector<HTMLElement>(".gallery-steps")!;
     const count = lightbox.querySelector("output")!;
+    // Grid cells are about 230px wide on large screens and 250-350px below that; one column fills the dialog on phones.
+    const thumbnailSizes = "(min-width: 1280px) 230px, (min-width: 480px) 270px, calc(100vw - 4rem)";
     let current: Production | undefined;
     let index = 0;
     let trigger: HTMLAnchorElement | undefined;
@@ -133,7 +135,13 @@ const data = JSON.stringify(productions).replace(/</g, "\\u003c");
           button.dataset.index = String(i);
           button.setAttribute("aria-label", `View photo ${i + 1} of ${production.photos.length}`);
           const img = document.createElement("img");
-          img.src = photo.src;
+          if (photo.thumb) {
+            img.sizes = thumbnailSizes;
+            img.srcset = `${photo.thumb}-320.webp 320w, ${photo.thumb}-640.webp 640w`;
+            img.src = `${photo.thumb}-640.webp`;
+          } else {
+            img.src = photo.src;
+          }
           img.alt = photo.alt;
           img.loading = "lazy";
           img.decoding = "async";
