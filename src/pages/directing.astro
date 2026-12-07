@@ -2,10 +2,8 @@
 import SiteLayout from "../layouts/SiteLayout.astro";
 import ProductionShowcase from "../components/ProductionShowcase.astro";
 import PageBanner from "../components/PageBanner.astro";
-import { productions } from "../content/productions";
+import { newestFirst } from "../content/productions";
 import PlayTitleText from "../components/PlayTitleText.astro";
-
-const newestFirst = [...productions].sort((a, b) => b.year.localeCompare(a.year));
 
 const otherWork = [
   { group: "Colleges and universities", items: [

@@ -5,6 +5,9 @@
  */
 export type ProductionPhoto = { src: string; alt: string; credit?: string; thumb?: string };
 
+/** Each production has its own page; the cards link to it. */
+export const productionPath = (id: string) => `/directing/${id}/`;
+
 export const coverWidths = [480, 800, 1200] as const;
 export const coverSrcSet = (thumb: string) => coverWidths.map((width) => `${thumb}-${width}.webp ${width}w`).join(", ");
 export type Production = {
@@ -163,6 +166,9 @@ export const productions = [
   production("awesome-80s-prom-2012", "Awesome 80’s Prom", "2012", 3, 14, "Audience-interactive production"),
   production("the-odd-couple-2012", "The Odd Couple", "2012", 11, 22, "Male and female versions"),
 ] as const;
+
+/** Newest first: the order the Directing page lists the productions in, and the order of the previous/next links on each production's page. */
+export const newestFirst = [...productions].sort((a, b) => b.year.localeCompare(a.year));
 
 /** The three shown on the homepage. */
 export const featured = [productions[1], productions[0], productions[2]] as const;

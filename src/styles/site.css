@@ -61,7 +61,7 @@ li { margin-bottom: .3rem; }
 .masthead nav { display: flex; gap: .5rem 2rem; }
 .masthead nav a { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .85rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; border-bottom: 2px solid transparent; }
 .masthead nav a:hover { border-bottom-color: #5c5852; }
-.masthead nav a[aria-current="page"] { border-bottom-color: var(--red); }
+.masthead nav a[aria-current] { border-bottom-color: var(--red); }
 .masthead-actions { display: flex; gap: .6rem; align-items: center; }
 .masthead .pill { background: transparent; color: var(--text); border-color: #6b665f; }
 .masthead .pill:hover { border-color: var(--red); }
@@ -89,6 +89,14 @@ li { margin-bottom: .3rem; }
 @media (min-width: 860px) { .split { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
 
 a[href^="tel:"] { white-space: nowrap; }
+
+/* Production photo grid: in the gallery dialog (buttons) and on each production's page (links) */
+.photo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: clamp(.5rem, 1.2vw, .85rem); }
+.photo-grid li { margin: 0; }
+.photo-grid a, .photo-grid button { display: block; width: 100%; padding: 0; border: 0; background: var(--panel); cursor: zoom-in; }
+.photo-grid img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: opacity .25s ease; }
+.photo-grid a:hover img, .photo-grid button:hover img { opacity: .8; }
+.photo-grid a:focus-visible, .photo-grid button:focus-visible { outline-offset: 3px; }
 
 /* Facts */
 .facts { list-style: none; padding: 0; margin-top: 0; margin-inline: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); border-top: 1px solid var(--line); }

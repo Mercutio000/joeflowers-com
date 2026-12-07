@@ -7,15 +7,18 @@ interface Props {
   title: string;
   description?: string;
   noindex?: boolean;
+  /** Image for link previews; defaults to the Directing banner. */
+  image?: string;
+  imageAlt?: string;
 }
 
-const { title, description = "Joe Flowers is a theatre director, educator, and actor in Phoenix, Arizona.", noindex = false } = Astro.props;
+const { title, description = "Joe Flowers is a theatre director, educator, and actor in Phoenix, Arizona.", noindex = false, image, imageAlt } = Astro.props;
 const current = Astro.url.pathname.replace(/\/$/, "");
 const site = Astro.site ?? new URL("https://www.joeflowers.com");
 const pageTitle = title === "Joe Flowers" ? title : `${title} | Joe Flowers`;
 const canonical = new URL(current === "" ? "/" : `${current}/`, site).href;
-const shareImage = new URL("/media/banners/directing.jpg", site).href;
-const shareImageAlt = "Hadestown at North Valley Arts Academies, directed by Joe Flowers";
+const shareImage = new URL(image ?? "/media/banners/directing.jpg", site).href;
+const shareImageAlt = imageAlt ?? "Hadestown at North Valley Arts Academies, directed by Joe Flowers";
 ---
 <!doctype html>
 <html lang="en">
@@ -40,8 +43,8 @@ const shareImageAlt = "Hadestown at North Valley Arts Academies, directed by Joe
         <meta property="og:description" content={description} />
         <meta property="og:url" content={canonical} />
         <meta property="og:image" content={shareImage} />
-        <meta property="og:image:width" content="2000" />
-        <meta property="og:image:height" content="1429" />
+        {!image && <meta property="og:image:width" content="2000" />}
+        {!image && <meta property="og:image:height" content="1429" />}
         <meta property="og:image:alt" content={shareImageAlt} />
         <meta name="twitter:card" content="summary_large_image" />
       </>
@@ -55,7 +58,7 @@ const shareImageAlt = "Hadestown at North Valley Arts Academies, directed by Joe
         <a class="wordmark" href="/">Joe Flowers</a>
         <nav id="main-nav" aria-label="Main">
           {navigation.map(({ label, href }) => (
-            <a href={href} aria-current={href === current ? "page" : undefined}>{label}</a>
+            <a href={href} aria-current={href === current ? "page" : current.startsWith(`${href}/`) ? "true" : undefined}>{label}</a>
           ))}
         </nav>
         <div class="masthead-actions">

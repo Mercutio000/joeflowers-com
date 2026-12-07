@@ -1,4 +1,5 @@
 ---
+import ProductionLightbox from "./ProductionLightbox.astro";
 import type { Production } from "../content/productions";
 
 interface Props {
@@ -22,164 +23,128 @@ const data = JSON.stringify(productions).replace(/</g, "\\u003c");
   <script is:inline type="application/json" class="production-gallery-data" set:html={data}></script>
 </dialog>
 
-<dialog class="lightbox" aria-label="Photo">
-  <img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-  <p class="gallery-error" hidden>Photo unavailable.</p>
-  <button type="button" class="circle-button lb-close" data-close-photo aria-label="Back to all photos"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-  <div class="gallery-steps">
-    <button type="button" class="circle-button" data-gallery-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-    <output aria-live="polite"></output>
-    <button type="button" class="circle-button" data-gallery-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-  </div>
-</dialog>
+<ProductionLightbox />
 
 <style>
   .production-dialog { padding: 0; margin: auto; width: min(80rem, calc(100% - 1.5rem)); max-width: none; max-height: calc(100dvh - 3rem); border: 1px solid var(--line); border-radius: .7rem; color: var(--text); background: #10100f; overscroll-behavior: contain; }
-  .production-dialog::backdrop, .lightbox::backdrop { background: rgb(0 0 0 / .92); backdrop-filter: blur(6px); }
+  .production-dialog::backdrop { background: rgb(0 0 0 / .92); backdrop-filter: blur(6px); }
   .dialog-inner { padding: clamp(1rem, 3vw, 2rem); }
   .dialog-head { position: sticky; top: calc(-1 * clamp(1rem, 3vw, 2rem)); z-index: 1; display: flex; gap: 1rem; align-items: flex-start; justify-content: space-between; margin: calc(-1 * clamp(1rem, 3vw, 2rem)) calc(-1 * clamp(1rem, 3vw, 2rem)) 1.5rem; padding: clamp(1rem, 3vw, 2rem); background: #10100f; border-bottom: 1px solid var(--line); }
   .dialog-head h2 { margin: 0; font-size: clamp(1.55rem, 5vw, 3rem); }
   .dialog-head button { font-size: 1.45rem; flex: none; }
   .credit { margin: .35rem 0 0; color: var(--muted); font-size: .95rem; }
-  .photo-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: clamp(.5rem, 1.2vw, .85rem); }
-  .photo-grid :global(li) { margin: 0; }
-  .photo-grid :global(button) { display: block; width: 100%; padding: 0; border: 0; background: var(--panel); cursor: zoom-in; }
-  .photo-grid :global(img) { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: opacity .25s ease; }
-  .photo-grid :global(button:hover img) { opacity: .8; }
-  .photo-grid :global(button:focus-visible) { outline-offset: 3px; }
   .photo-credit { margin: 1.25rem 0 0; color: var(--muted); font-size: .8rem; }
-
-  .lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #000; color: var(--text); overscroll-behavior: contain; }
-  .lightbox[open] { display: grid; place-items: center; }
-  .lightbox img { max-width: 100%; max-height: 100dvh; object-fit: contain; }
-  .lb-close { position: absolute; top: 1rem; right: 1rem; font-size: 1.45rem; background: rgb(0 0 0 / .55); }
-  .gallery-steps { position: absolute; bottom: 1rem; left: 50%; translate: -50% 0; display: flex; gap: .75rem; align-items: center; padding: .4rem; border-radius: 99rem; background: rgb(0 0 0 / .6); }
-  .gallery-steps output { min-width: 4.1rem; text-align: center; color: var(--text); font-size: .85rem; font-variant-numeric: tabular-nums; }
-  .gallery-error { margin: 0; color: var(--muted); }
 </style>
 
 <script>
   import type { Production } from "../content/productions";
+  import { thumbnailFallback, thumbnailSizes, thumbnailSrcSet, type OpenPhotoDetail } from "../content/production-images";
 
   const dialog = document.querySelector<HTMLDialogElement>(".production-dialog");
-  const lightbox = document.querySelector<HTMLDialogElement>(".lightbox");
-  if (dialog && lightbox) {
+  if (dialog) {
     const data = dialog.querySelector(".production-gallery-data")!.textContent!;
     const productions = new Map((JSON.parse(data) as Production[]).map((production) => [production.id, production]));
     const title = dialog.querySelector("h2")!;
     const credit = dialog.querySelector(".credit")!;
     const photoCredit = dialog.querySelector(".photo-credit")!;
     const grid = dialog.querySelector<HTMLUListElement>(".photo-grid")!;
-    const image = lightbox.querySelector("img")!;
-    const error = lightbox.querySelector<HTMLElement>(".gallery-error")!;
-    const steps = lightbox.querySelector<HTMLElement>(".gallery-steps")!;
-    const count = lightbox.querySelector("output")!;
-    // Grid cells are about 230px wide on large screens and 250-350px below that; one column fills the dialog on phones.
-    const thumbnailSizes = "(min-width: 1280px) 230px, (min-width: 480px) 270px, calc(100vw - 4rem)";
     let current: Production | undefined;
-    let index = 0;
     let trigger: HTMLAnchorElement | undefined;
-    let thumb: HTMLButtonElement | undefined;
+    // True while the open gallery is the browser's current history entry, so closing it should step back exactly once.
+    let ownsHistoryEntry = false;
 
-    function showPhoto() {
-      if (!current) return;
-      const photo = current.photos[index];
-      error.hidden = true;
-      image.hidden = false;
-      image.alt = photo.alt;
-      image.src = photo.src;
-      count.value = `${index + 1} of ${current.photos.length}`;
-      const next = current.photos[(index + 1) % current.photos.length];
-      if (next) new Image().src = next.src;
+    function openGallery(anchor: HTMLAnchorElement, production: Production) {
+      trigger = anchor;
+      current = production;
+      const titleEmphasis = document.createElement("em");
+      titleEmphasis.textContent = production.title;
+      title.replaceChildren(titleEmphasis);
+      credit.textContent = [production.year, production.note, `${production.photos.length} photos`].filter(Boolean).join(" · ");
+      photoCredit.textContent = production.photos[0].credit ?? "";
+      grid.replaceChildren(...production.photos.map((photo, i) => {
+        const li = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.dataset.index = String(i);
+        button.setAttribute("aria-label", `View photo ${i + 1} of ${production.photos.length}`);
+        const img = document.createElement("img");
+        if (photo.thumb) {
+          img.sizes = thumbnailSizes;
+          img.srcset = thumbnailSrcSet(photo.thumb);
+          img.src = thumbnailFallback(photo.thumb);
+        } else {
+          img.src = photo.src;
+        }
+        img.alt = photo.alt;
+        img.loading = "lazy";
+        img.decoding = "async";
+        button.append(img);
+        li.append(button);
+        return li;
+      }));
+      dialog!.showModal();
+      dialog!.scrollTop = 0;
     }
-
-    function advance(step: number) {
-      if (!current || current.photos.length < 2) return;
-      index = (index + step + current.photos.length) % current.photos.length;
-      showPhoto();
-    }
-
-    image.addEventListener("error", () => {
-      if (!lightbox.open) return;
-      image.hidden = true;
-      error.hidden = false;
-    });
 
     grid.addEventListener("click", (event) => {
       const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-index]");
       if (!button || !current) return;
-      thumb = button;
-      index = Number(button.dataset.index);
-      steps.hidden = current.photos.length < 2;
-      showPhoto();
-      lightbox.showModal();
+      const detail: OpenPhotoDetail = {
+        photos: current.photos,
+        index: Number(button.dataset.index),
+        focusFor: (index) => grid.querySelector<HTMLElement>(`button[data-index="${index}"]`),
+      };
+      document.dispatchEvent(new CustomEvent("open-photo", { detail }));
     });
 
+    // The cards link to each production's own page. A plain click opens the gallery in place instead and puts that
+    // page's address in the address bar, so it can be copied or shared; the browser's Back button then closes it.
     for (const anchor of document.querySelectorAll<HTMLAnchorElement>("[data-production]")) {
       anchor.addEventListener("click", (event) => {
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
         const production = productions.get(anchor.dataset.production!);
         if (!production?.photos.length || dialog.open) return;
         event.preventDefault();
-        trigger = anchor;
-        current = production;
-        const titleEmphasis = document.createElement("em");
-        titleEmphasis.textContent = production.title;
-        title.replaceChildren(titleEmphasis);
-        credit.textContent = [production.year, production.note, `${production.photos.length} photos`].filter(Boolean).join(" · ");
-        photoCredit.textContent = production.photos[0].credit ?? "";
-        grid.replaceChildren(...production.photos.map((photo, i) => {
-          const li = document.createElement("li");
-          const button = document.createElement("button");
-          button.type = "button";
-          button.dataset.index = String(i);
-          button.setAttribute("aria-label", `View photo ${i + 1} of ${production.photos.length}`);
-          const img = document.createElement("img");
-          if (photo.thumb) {
-            img.sizes = thumbnailSizes;
-            img.srcset = `${photo.thumb}-320.webp 320w, ${photo.thumb}-640.webp 640w`;
-            img.src = `${photo.thumb}-640.webp`;
-          } else {
-            img.src = photo.src;
-          }
-          img.alt = photo.alt;
-          img.loading = "lazy";
-          img.decoding = "async";
-          button.append(img);
-          li.append(button);
-          return li;
-        }));
-        dialog.showModal();
-        dialog.scrollTop = 0;
+        openGallery(anchor, production);
+        history.pushState({ production: production.id }, "", anchor.href);
+        ownsHistoryEntry = true;
       });
     }
+
+    window.addEventListener("popstate", (event) => {
+      const id = (event.state as { production?: string } | null)?.production;
+      if (id) {
+        const anchor = document.querySelector<HTMLAnchorElement>(`[data-production="${CSS.escape(id)}"]`);
+        const production = productions.get(id);
+        if (anchor && production?.photos.length && !dialog.open) {
+          openGallery(anchor, production);
+          ownsHistoryEntry = true;
+        }
+      } else if (dialog.open) {
+        ownsHistoryEntry = false;
+        document.dispatchEvent(new Event("close-photo"));
+        dialog.close();
+      }
+    });
 
     dialog.querySelector("[data-close-gallery]")!.addEventListener("click", () => dialog.close());
     // Only a press that starts and ends on the backdrop closes the gallery, so dragging a text selection out of it does not.
     let pressedOnBackdrop = false;
     dialog.addEventListener("pointerdown", (event) => { pressedOnBackdrop = event.target === dialog; });
     dialog.addEventListener("click", (event) => { if (pressedOnBackdrop && event.target === dialog) dialog.close(); });
-    lightbox.querySelector("[data-close-photo]")!.addEventListener("click", () => lightbox.close());
-    lightbox.addEventListener("click", (event) => { if (event.target === lightbox) lightbox.close(); });
-    for (const button of lightbox.querySelectorAll<HTMLButtonElement>("[data-gallery-step]")) {
-      button.addEventListener("click", () => advance(Number(button.dataset.galleryStep)));
-    }
-    lightbox.addEventListener("keydown", (event) => {
-      if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
-        event.preventDefault();
-        advance(event.key === "ArrowRight" ? 1 : -1);
-      }
-    });
-    lightbox.addEventListener("close", () => {
-      image.removeAttribute("src");
-      const target = grid.querySelector<HTMLButtonElement>(`button[data-index="${index}"]`) ?? thumb;
-      target?.focus({ preventScroll: false });
-    });
     dialog.addEventListener("close", () => {
+      // The close event is delivered after the dialog closes; ignore it if the gallery was reopened meanwhile (Back, then Forward).
+      if (dialog.open) return;
       grid.replaceChildren();
       trigger?.focus({ preventScroll: true });
       trigger = undefined;
       current = undefined;
+      // Closed by the page itself, not by Back: step back so the address returns to the listing. The flag is cleared first
+      // so a duplicate or late close event cannot step back a second time.
+      if (ownsHistoryEntry) {
+        ownsHistoryEntry = false;
+        history.back();
+      }
     });
   }
 </script>
