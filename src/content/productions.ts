@@ -1,5 +1,12 @@
-/** `thumb` is the path of the gallery thumbnails without size or extension: `<thumb>-320.webp` and `<thumb>-640.webp`. */
+/**
+ * `thumb` is the path of the responsive WebP copies without size or extension.
+ * A gallery photo has `<thumb>-320.webp` and `<thumb>-640.webp`; a production's `lead` (its card cover) has
+ * `<thumb>-480.webp`, `-800.webp` and `-1200.webp`. Both are written by `npm run production:thumbnails`.
+ */
 export type ProductionPhoto = { src: string; alt: string; credit?: string; thumb?: string };
+
+export const coverWidths = [480, 800, 1200] as const;
+export const coverSrcSet = (thumb: string) => coverWidths.map((width) => `${thumb}-${width}.webp ${width}w`).join(", ");
 export type Production = {
   id: string;
   title: string;
@@ -35,7 +42,7 @@ function production(
     title,
     year,
     note,
-    lead: { src: `/media/productions/${id}-cover.jpg`, alt: lead.alt, credit: lead.credit },
+    lead: { src: `/media/productions/${id}-cover.jpg`, thumb: `/media/productions/covers/${id}`, alt: lead.alt, credit: lead.credit },
     photos: [lead, ...photos.filter((photo) => photo !== null && photo !== lead)],
   };
 }

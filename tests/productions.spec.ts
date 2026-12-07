@@ -170,6 +170,50 @@ test("every gallery photo has both thumbnail sizes", async ({ page, request, isM
   expect(missing).toEqual([]);
 });
 
+test("production cards use responsive WebP covers, and every cover size exists", async ({ page, request }) => {
+  const jpegCovers: string[] = [];
+  page.on("request", (req) => { if (/-cover\.jpg$/.test(new URL(req.url()).pathname)) jpegCovers.push(req.url()); });
+  await page.goto("/directing");
+  const covers = page.locator(".production img");
+  await expect(covers).toHaveCount(SHOWS);
+
+  const loaded = await covers.evaluateAll(async (images: HTMLImageElement[]) => {
+    images.forEach((image) => { image.loading = "eager"; });
+    await Promise.all(images.map((image) => image.decode().catch(() => {})));
+    return images.map((image) => ({ file: image.currentSrc.split("/").pop() ?? "", width: image.naturalWidth, srcset: image.getAttribute("srcset") ?? "" }));
+  });
+  for (const { file, width, srcset } of loaded) {
+    expect(file).toMatch(/-(480|800|1200)\.webp$/);
+    expect(width).toBeGreaterThan(0);
+    expect(srcset.split(", ")).toHaveLength(3);
+  }
+  expect(jpegCovers, "cards must not download the 1350px cover JPEGs").toEqual([]);
+
+  const urls = loaded.flatMap(({ srcset }) => srcset.split(", ").map((candidate) => candidate.split(" ")[0]));
+  const missing: string[] = [];
+  await Promise.all(urls.map(async (url) => {
+    const response = await request.head(url);
+    if (!response.ok() || !(response.headers()["content-type"] ?? "").includes("image/webp")) missing.push(url);
+  }));
+  expect(missing).toEqual([]);
+});
+
+test("the homepage picks the largest cover for the featured card and the smallest for the others", async ({ page, isMobile }) => {
+  test.skip(isMobile, "layout depends on the desktop viewport");
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/");
+  const covers = page.locator(".production img");
+  await expect(covers).toHaveCount(3);
+  const files = await covers.evaluateAll(async (images: HTMLImageElement[]) => {
+    images.forEach((image) => { image.loading = "eager"; });
+    await Promise.all(images.map((image) => image.decode().catch(() => {})));
+    return images.map((image) => image.currentSrc.split("/").pop() ?? "");
+  });
+  expect(files[0]).toMatch(/^hadestown-2024-1200\.webp$/);
+  expect(files[1]).toMatch(/^chicago-2025-480\.webp$/);
+  expect(files[2]).toMatch(/^come-from-away-2026-480\.webp$/);
+});
+
 test("a one-photo production opens without photo step controls", async ({ page }) => {
   await page.route("**/directing", async (route) => {
     const response = await route.fetch();

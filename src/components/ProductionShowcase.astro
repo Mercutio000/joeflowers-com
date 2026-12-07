@@ -1,7 +1,7 @@
 ---
 import ProductionDialog from "./ProductionDialog.astro";
 import PlayTitleText from "./PlayTitleText.astro";
-import type { Production } from "../content/productions";
+import { coverSrcSet, type Production } from "../content/productions";
 
 interface Props {
   productions: readonly Production[];
@@ -11,6 +11,14 @@ interface Props {
   feature?: boolean;
 }
 const { productions, heading, intro, feature = false } = Astro.props;
+
+// Display widths of a card image at each layout, so the browser can pick the smallest cover that stays sharp.
+const phoneWidth = "calc(100vw - 2.25rem)";
+const gridSizes = `(min-width: 1400px) 290px, (min-width: 900px) 375px, (min-width: 640px) 345px, ${phoneWidth}`;
+// The large featured card is cropped to fill its tall slot, so the image is scaled wider than the card itself.
+const featuredSizes = `(min-width: 900px) 1040px, (min-width: 640px) 345px, ${phoneWidth}`;
+const smallFeatureSizes = `(min-width: 900px) 460px, (min-width: 640px) 345px, ${phoneWidth}`;
+const sizesFor = (index: number) => !feature ? gridSizes : index === 0 ? featuredSizes : smallFeatureSizes;
 ---
 <section class="showcase" aria-labelledby="shows-title">
   <div class="section-head">
@@ -18,10 +26,10 @@ const { productions, heading, intro, feature = false } = Astro.props;
     {intro && <p>{intro}</p>}
   </div>
   <div class:list={["production-list house-lights", { feature }]}>
-    {productions.map(({ id, title, year, note, lead, photos }) => (
+    {productions.map(({ id, title, year, note, lead, photos }, index) => (
       <article class="production">
         <a href={photos[0].src} data-production={id}>
-          <img src={lead.src} alt="" loading="lazy" decoding="async" data-reveal />
+          <img src={lead.src} srcset={lead.thumb && coverSrcSet(lead.thumb)} sizes={lead.thumb && sizesFor(index)} alt="" loading="lazy" decoding="async" data-reveal />
           <span class="production-title"><PlayTitleText text={title} /></span>
           <span class="production-year">{year}</span>
           <span class="production-meta">{note ? `${note} · ` : ""}{photos.length} photos</span>
