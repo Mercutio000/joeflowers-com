@@ -322,6 +322,38 @@ test("every production has a page that loads, links back, and is in the sitemap"
   }
 });
 
+test("each production page links to the previous and next show in the Directing listing order", async ({ page }) => {
+  await page.goto("/directing");
+  const order = await page.locator("[data-production]").evaluateAll((anchors: HTMLAnchorElement[]) => anchors.map((anchor) => anchor.getAttribute("href") ?? ""));
+  expect(order).toHaveLength(SHOWS);
+
+  for (const [position, href] of order.entries()) {
+    await page.goto(href);
+    const previous = page.locator('a[rel="prev"]');
+    const next = page.locator('a[rel="next"]');
+    if (position === 0) await expect(previous, `${href} is the first show`).toHaveCount(0);
+    else await expect(previous, href).toHaveAttribute("href", order[position - 1]);
+    if (position === order.length - 1) await expect(next, `${href} is the last show`).toHaveCount(0);
+    else await expect(next, href).toHaveAttribute("href", order[position + 1]);
+  }
+});
+
+test("the next and previous links name the show and move between pages", async ({ page }) => {
+  await page.goto("/directing");
+  const [first, second] = await page.locator("[data-production]").evaluateAll((anchors: HTMLAnchorElement[]) => anchors.map((anchor) => anchor.getAttribute("href") ?? ""));
+  await page.goto(first);
+  const next = page.getByRole("navigation", { name: "More productions" }).getByRole("link", { name: /^Next show\b/ });
+  await expect(next).toHaveAccessibleName(/^Next show .+ \d{4}$/);
+  await next.click();
+  await expect(page).toHaveURL(new RegExp(`${second}$`));
+  // The decorative arrows are hidden from assistive technology, so names start with the label and end with the year.
+  const previous = page.getByRole("link", { name: /^Previous show\b/ });
+  await expect(previous).toHaveAccessibleName(/^Previous show .+ \d{4}$/);
+  await expect(page.locator(".back-link")).toHaveAccessibleName("All productions");
+  await previous.click();
+  await expect(page).toHaveURL(new RegExp(`${first}$`));
+});
+
 test("a one-photo production opens without photo step controls", async ({ page }) => {
   await page.route("**/directing", async (route) => {
     const response = await route.fetch();

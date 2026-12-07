@@ -50,6 +50,8 @@ const data = JSON.stringify(productions).replace(/</g, "\\u003c");
     const grid = dialog.querySelector<HTMLUListElement>(".photo-grid")!;
     let current: Production | undefined;
     let trigger: HTMLAnchorElement | undefined;
+    // True while the open gallery is the browser's current history entry, so closing it should step back exactly once.
+    let ownsHistoryEntry = false;
 
     function openGallery(anchor: HTMLAnchorElement, production: Production) {
       trigger = anchor;
@@ -105,6 +107,7 @@ const data = JSON.stringify(productions).replace(/</g, "\\u003c");
         event.preventDefault();
         openGallery(anchor, production);
         history.pushState({ production: production.id }, "", anchor.href);
+        ownsHistoryEntry = true;
       });
     }
 
@@ -113,8 +116,12 @@ const data = JSON.stringify(productions).replace(/</g, "\\u003c");
       if (id) {
         const anchor = document.querySelector<HTMLAnchorElement>(`[data-production="${CSS.escape(id)}"]`);
         const production = productions.get(id);
-        if (anchor && production?.photos.length && !dialog.open) openGallery(anchor, production);
+        if (anchor && production?.photos.length && !dialog.open) {
+          openGallery(anchor, production);
+          ownsHistoryEntry = true;
+        }
       } else if (dialog.open) {
+        ownsHistoryEntry = false;
         document.dispatchEvent(new Event("close-photo"));
         dialog.close();
       }
@@ -126,12 +133,18 @@ const data = JSON.stringify(productions).replace(/</g, "\\u003c");
     dialog.addEventListener("pointerdown", (event) => { pressedOnBackdrop = event.target === dialog; });
     dialog.addEventListener("click", (event) => { if (pressedOnBackdrop && event.target === dialog) dialog.close(); });
     dialog.addEventListener("close", () => {
+      // The close event is delivered after the dialog closes; ignore it if the gallery was reopened meanwhile (Back, then Forward).
+      if (dialog.open) return;
       grid.replaceChildren();
       trigger?.focus({ preventScroll: true });
       trigger = undefined;
       current = undefined;
-      // Closed by the page itself, not by Back: step back so the address returns to the listing.
-      if ((history.state as { production?: string } | null)?.production) history.back();
+      // Closed by the page itself, not by Back: step back so the address returns to the listing. The flag is cleared first
+      // so a duplicate or late close event cannot step back a second time.
+      if (ownsHistoryEntry) {
+        ownsHistoryEntry = false;
+        history.back();
+      }
     });
   }
 </script>

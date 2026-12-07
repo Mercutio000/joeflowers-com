@@ -167,5 +167,8 @@ export const productions = [
   production("the-odd-couple-2012", "The Odd Couple", "2012", 11, 22, "Male and female versions"),
 ] as const;
 
+/** Newest first: the order the Directing page lists the productions in, and the order of the previous/next links on each production's page. */
+export const newestFirst = [...productions].sort((a, b) => b.year.localeCompare(a.year));
+
 /** The three shown on the homepage. */
 export const featured = [productions[1], productions[0], productions[2]] as const;
